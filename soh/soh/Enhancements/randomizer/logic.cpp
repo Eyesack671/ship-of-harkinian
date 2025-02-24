@@ -1003,14 +1003,15 @@ bool Logic::MQWaterLevel(RandoWaterLevel level) {
         // skipped if it was ever possible to play ZL underwater.
         case WL_MID:
             return CanWaterTempleLowFromHigh && CanWaterTempleMiddle;
-        // Despite being the initial state of water temple, WL_HIGH has the extra requirement of making sure that, if we
-        // were to lower the water out of logic, we could put it back to WL_HIGH However because it is the default
-        // state, we do not need to check if we can actually change the water level, only to make sure we can return to
-        // WL_HIGH if we found the means to play ZL out of logic. There are 2 methods to lock yourself out after playing
-        // ZL already: Not being able to reach the High Emblem and being unable to replay ZL. (I will be ignoring
-        // other-age-access shenanigains) The former check would simply be a check to see if we can reach High Emblem,
-        // but we assume the water is WL_MID (as if we can set it to WL_LOW, we can set it to WL_MID, as Mid Emblem has
-        // no requirements) The latter check can be assumed for now but will want a revisit once OI tricks are added.
+            // Despite being the initial state of water temple, WL_HIGH has the extra requirement of making sure that,
+            // if we were to lower the water out of logic, we could put it back to WL_HIGH However because it is the
+            // default state, we do not need to check if we can actually change the water level, only to make sure we
+            // can return to WL_HIGH if we found the means to play ZL out of logic. There are 2 methods to lock yourself
+            // out after playing ZL already: Not being able to reach the High Emblem and being unable to replay ZL. (I
+            // will be ignoring other-age-access shenanigans) The former check would simply be a check to see if we can
+            // reach High Emblem, but we assume the water is WL_MID (as if we can set it to WL_LOW, we can set it to
+            // WL_MID, as Mid Emblem has no requirements) The latter check can be assumed for now but will want a
+            // revisit once OI tricks are added.
         case WL_HIGH:
             return ReachedWaterHighEmblem;
         case WL_HIGH_OR_MID:
@@ -1391,38 +1392,51 @@ bool Logic::SmallKeys(RandomizerRegion dungeon, uint8_t requiredAmountGlitchless
             static_cast<uint8_t>(GlitchDifficulty::NOVICE) && GetDifficultyValueFromString(GlitchISG) >=
             static_cast<uint8_t>(GlitchDifficulty::INTERMEDIATE)))) { return ForestTempleKeys >= requiredAmountGlitched;
             }*/
-            return GetSmallKeyCount(SCENE_FOREST_TEMPLE) >= requiredAmountGlitchless;
+            return GetSmallKeyCount(SCENE_FOREST_TEMPLE) >=
+                   (ctx->GetOption(RSK_SHUFFLE_DUNGEON_DOORS) ? ctx->GetDungeon(SCENE_FOREST_TEMPLE)->GetSmallKeyCount()
+                                                              : requiredAmountGlitchless);
 
         case RR_FIRE_TEMPLE:
             /*if (IsGlitched && (GetDifficultyValueFromString(GlitchLedgeClip) >=
             static_cast<uint8_t>(GlitchDifficulty::INTERMEDIATE) || GetDifficultyValueFromString(GlitchHover) >=
             static_cast<uint8_t>(GlitchDifficulty::INTERMEDIATE))) { return FireTempleKeys >= requiredAmountGlitched;
             }*/
-            return GetSmallKeyCount(SCENE_FIRE_TEMPLE) >= requiredAmountGlitchless;
+            return GetSmallKeyCount(SCENE_FIRE_TEMPLE) >= (ctx->GetOption(RSK_SHUFFLE_DUNGEON_DOORS)
+                                                               ? ctx->GetDungeon(SCENE_FIRE_TEMPLE)->GetSmallKeyCount()
+                                                               : requiredAmountGlitchless);
 
         case RR_WATER_TEMPLE:
             /*if (IsGlitched && (false)) {
                 return WaterTempleKeys >= requiredAmountGlitched;
             }*/
-            return GetSmallKeyCount(SCENE_WATER_TEMPLE) >= requiredAmountGlitchless;
+            return GetSmallKeyCount(SCENE_WATER_TEMPLE) >=
+                   (ctx->GetOption(RSK_SHUFFLE_DUNGEON_DOORS) ? ctx->GetDungeon(SCENE_WATER_TEMPLE)->GetSmallKeyCount()
+                                                              : requiredAmountGlitchless);
 
         case RR_SPIRIT_TEMPLE:
             /*if (IsGlitched && (false)) {
                 return SpiritTempleKeys >= requiredAmountGlitched;
             }*/
-            return GetSmallKeyCount(SCENE_SPIRIT_TEMPLE) >= requiredAmountGlitchless;
+            return GetSmallKeyCount(SCENE_SPIRIT_TEMPLE) >=
+                   (ctx->GetOption(RSK_SHUFFLE_DUNGEON_DOORS) ? ctx->GetDungeon(SCENE_SPIRIT_TEMPLE)->GetSmallKeyCount()
+                                                              : requiredAmountGlitchless);
 
         case RR_SHADOW_TEMPLE:
             /*if (IsGlitched && (GetDifficultyValueFromString(GlitchHookshotClip) >=
             static_cast<uint8_t>(GlitchDifficulty::NOVICE))) { return ShadowTempleKeys >= requiredAmountGlitched;
             }*/
-            return GetSmallKeyCount(SCENE_SHADOW_TEMPLE) >= requiredAmountGlitchless;
+            return GetSmallKeyCount(SCENE_SHADOW_TEMPLE) >=
+                   (ctx->GetOption(RSK_SHUFFLE_DUNGEON_DOORS) ? ctx->GetDungeon(SCENE_SHADOW_TEMPLE)->GetSmallKeyCount()
+                                                              : requiredAmountGlitchless);
 
         case RR_BOTTOM_OF_THE_WELL:
             /*if (IsGlitched && (false)) {
                 return BottomOfTheWellKeys >= requiredAmountGlitched;
             }*/
-            return GetSmallKeyCount(SCENE_BOTTOM_OF_THE_WELL) >= requiredAmountGlitchless;
+            return GetSmallKeyCount(SCENE_BOTTOM_OF_THE_WELL) >=
+                   (ctx->GetOption(RSK_SHUFFLE_DUNGEON_DOORS)
+                        ? ctx->GetDungeon(SCENE_BOTTOM_OF_THE_WELL)->GetSmallKeyCount()
+                        : requiredAmountGlitchless);
 
         case RR_GERUDO_TRAINING_GROUND:
             /*if (IsGlitched && (false)) {
@@ -1434,7 +1448,10 @@ bool Logic::SmallKeys(RandomizerRegion dungeon, uint8_t requiredAmountGlitchless
             /*if (IsGlitched && (false)) {
                 return GanonsCastleKeys >= requiredAmountGlitched;
             }*/
-            return GetSmallKeyCount(SCENE_INSIDE_GANONS_CASTLE) >= requiredAmountGlitchless;
+            return GetSmallKeyCount(SCENE_INSIDE_GANONS_CASTLE) >=
+                   (ctx->GetOption(RSK_SHUFFLE_DUNGEON_DOORS)
+                        ? ctx->GetDungeon(SCENE_INSIDE_GANONS_CASTLE)->GetSmallKeyCount()
+                        : requiredAmountGlitchless);
 
         case RR_MARKET_TREASURE_CHEST_GAME:
             /*if (IsGlitched && (false)) {
@@ -2493,6 +2510,7 @@ void Logic::Reset() {
     OpenedWestRoomMQBotw = false;
     OpenedMiddleHoleMQBotw = false;
     BrokeDeku1FWeb = false;
+    MQDeku3FSwitch = false;
     ClearedMQDekuSERoom = false;
     MQDekuWaterRoomTorches = false;
     PushedDekuBasementBlock = false;
@@ -2508,6 +2526,8 @@ void Logic::Reset() {
     MQGTGMazeSwitch = false;
     GTGPlatformSilverRupees = false;
     MQJabuHolesRoomDoor = false;
+    MQJabuWaterSwitchLiftAccess = false;
+    JabuRutoIn1F = false;
     JabuWestTentacle = false;
     JabuEastTentacle = false;
     JabuNorthTentacle = false;
@@ -2524,7 +2544,8 @@ void Logic::Reset() {
     MQSpiritMapRoomEnemies = false;
     MQSpirit3SunsEnemies = false;
     Spirit1FSilverRupees = false;
-    JabuRutoIn1F = false;
+    SpiritChildStalfosBridge = false;
+    SpiritChildTorchesBridge = false;
 
     StopPerformanceTimer(PT_LOGIC_RESET);
 }

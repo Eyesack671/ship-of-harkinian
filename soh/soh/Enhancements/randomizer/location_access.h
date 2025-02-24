@@ -199,11 +199,11 @@ class Region {
         bool pastAdult = logic->IsAdult;
         bool pastChild = logic->IsChild;
 
-        // set age access as this areas ages
+        // set age access as this area's ages
         logic->IsChild = Child();
         logic->IsAdult = Adult();
 
-        // heck condition as well as having at least child or adult access
+        // check condition as well as having at least child or adult access
         bool hereVal = condition() && (logic->IsAdult || logic->IsChild);
 
         // set back age variables
