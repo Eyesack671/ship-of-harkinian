@@ -183,7 +183,7 @@ class Context {
     std::array<ItemLocation, RC_MAX> itemLocationTable = {};
     std::array<OptionValue, RSK_MAX> mOptions;
     std::array<OptionValue, RT_MAX> mTrickOptions;
-    RandoOptionLACSCondition mLACSCondition = RO_LACS_VANILLA;
+    RandoOptionLACSCondition mLACSCondition = RO_LACS_NONE;
     std::shared_ptr<EntranceShuffler> mEntranceShuffler;
     std::shared_ptr<Dungeons> mDungeons;
     std::shared_ptr<Logic> mLogic;

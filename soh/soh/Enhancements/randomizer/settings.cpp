@@ -2920,7 +2920,7 @@ void Context::FinalizeSettings(const std::set<RandomizerCheck>& excludedLocation
     } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_LACS_TOKENS)) {
         mLACSCondition = RO_LACS_TOKENS;
     } else {
-        mLACSCondition = RO_LACS_VANILLA;
+        mLACSCondition = RO_LACS_NONE;
     }
 
     if (!mOptions[RSK_SHUFFLE_WARP_SONGS]) {

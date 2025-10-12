@@ -1566,7 +1566,7 @@ void LoadSettings() {
             Rando::Context::GetInstance()->LACSCondition(RO_LACS_TOKENS);
             break;
         default:
-            Rando::Context::GetInstance()->LACSCondition(RO_LACS_VANILLA);
+            Rando::Context::GetInstance()->LACSCondition(RO_LACS_NONE);
             break;
     }
 }

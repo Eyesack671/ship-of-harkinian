@@ -1367,21 +1367,28 @@ bool Logic::CanBuildRainbowBridge() {
 }
 
 bool Logic::CanTriggerLACS() {
-    return (ctx->LACSCondition() == RO_LACS_VANILLA && HasItem(RG_SHADOW_MEDALLION) && HasItem(RG_SPIRIT_MEDALLION)) ||
-           (ctx->LACSCondition() == RO_LACS_STONES &&
-            StoneCount() + (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_LACS_OPTIONS).Is(RO_LACS_GREG_REWARD)) >=
-                ctx->GetOption(RSK_LACS_STONE_COUNT).Get()) ||
-           (ctx->LACSCondition() == RO_LACS_MEDALLIONS &&
-            MedallionCount() + (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_LACS_OPTIONS).Is(RO_LACS_GREG_REWARD)) >=
-                ctx->GetOption(RSK_LACS_MEDALLION_COUNT).Get()) ||
-           (ctx->LACSCondition() == RO_LACS_REWARDS &&
-            StoneCount() + MedallionCount() +
-                    (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_LACS_OPTIONS).Is(RO_LACS_GREG_REWARD)) >=
-                ctx->GetOption(RSK_LACS_REWARD_COUNT).Get()) ||
-           (ctx->LACSCondition() == RO_LACS_DUNGEONS &&
-            DungeonCount() + (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_LACS_OPTIONS).Is(RO_LACS_GREG_REWARD)) >=
-                ctx->GetOption(RSK_LACS_DUNGEON_COUNT).Get()) ||
-           (ctx->LACSCondition() == RO_LACS_TOKENS && GetGSCount() >= ctx->GetOption(RSK_LACS_TOKEN_COUNT).Get());
+    switch (ctx->LACSCondition()) {
+        case RO_LACS_STONES:
+            return StoneCount() +
+                       (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_LACS_OPTIONS).Is(RO_LACS_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_LACS_STONE_COUNT).Get();
+        case RO_LACS_MEDALLIONS:
+            return MedallionCount() +
+                       (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_LACS_OPTIONS).Is(RO_LACS_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_LACS_MEDALLION_COUNT).Get();
+        case RO_LACS_REWARDS:
+            return StoneCount() + MedallionCount() +
+                       (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_LACS_OPTIONS).Is(RO_LACS_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_LACS_REWARD_COUNT).Get();
+        case RO_LACS_DUNGEONS:
+            return DungeonCount() +
+                       (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_LACS_OPTIONS).Is(RO_LACS_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_LACS_DUNGEON_COUNT).Get();
+        case RO_LACS_TOKENS:
+            return GetGSCount() >= ctx->GetOption(RSK_LACS_TOKEN_COUNT).Get();
+        default:
+            return false;
+    }
 }
 
 bool Logic::SmallKeys(s16 scene, uint8_t requiredAmount) {
