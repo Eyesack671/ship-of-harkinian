@@ -535,8 +535,16 @@ RandoOptionCheckTrigger Context::GBKCondition() const {
     return mGBKCondition;
 }
 
-void Context::GBKCondition(RandoOptionCheckTrigger lacsCondition) {
-    mGBKCondition = lacsCondition;
+void Context::GBKCondition(RandoOptionCheckTrigger condition) {
+    mGBKCondition = condition;
+}
+
+RandoOptionCheckTrigger Context::GanonsSoulCondition() const {
+    return mGBKCondition;
+}
+
+void Context::GanonsSoulCondition(RandoOptionCheckTrigger condition) {
+    mGBKCondition = condition;
 }
 
 std::shared_ptr<Kaleido> Context::GetKaleido() {

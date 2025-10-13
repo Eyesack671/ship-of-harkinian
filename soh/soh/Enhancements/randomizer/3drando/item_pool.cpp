@@ -514,6 +514,7 @@ void GenerateItemPool() {
     // Fixed item locations
     ctx->PlaceItemInLocation(RC_HC_ZELDAS_LETTER, RG_ZELDAS_LETTER);
     ctx->PlaceItemInLocation(RC_GANONS_BOSS_KEY, RG_BLUE_RUPEE); // placeholder, filled by setting
+    ctx->PlaceItemInLocation(RC_GANON_SOUL, RG_BLUE_RUPEE);      // placeholder, filled by setting
 
     if (ctx->GetOption(RSK_SHUFFLE_KOKIRI_SWORD)) {
         AddItemToMainPool(RG_KOKIRI_SWORD);
@@ -749,6 +750,10 @@ void GenerateItemPool() {
         ctx->PlaceItemInLocation(RC_KAK_100_GOLD_SKULLTULA_REWARD, RG_HUGE_RUPEE, false, true);
     }
 
+    if (ctx->GetOption(RSK_GANONS_SOUL).IsNot(RO_GANONS_SOUL_STARTWITH)) {
+        AddItemToMainPool(RG_GANON_SOUL);
+    }
+
     if (ctx->GetOption(RSK_SHUFFLE_BOSS_SOULS)) {
         AddItemToMainPool(RG_GOHMA_SOUL);
         AddItemToMainPool(RG_KING_DODONGO_SOUL);
@@ -767,10 +772,6 @@ void GenerateItemPool() {
         ctx->possibleIceTrapModels.push_back(RG_MORPHA_SOUL);
         ctx->possibleIceTrapModels.push_back(RG_BONGO_BONGO_SOUL);
         ctx->possibleIceTrapModels.push_back(RG_TWINROVA_SOUL);
-        if (ctx->GetOption(RSK_SHUFFLE_BOSS_SOULS).Is(RO_BOSS_SOULS_ON_PLUS_GANON)) {
-            AddItemToMainPool(RG_GANON_SOUL);
-            ctx->possibleIceTrapModels.push_back(RG_GANON_SOUL);
-        }
     }
 
     if (ctx->GetOption(RSK_SHUFFLE_CHILD_WALLET)) {
@@ -953,6 +954,12 @@ void GenerateItemPool() {
             ctx->GetOption(RSK_GANONS_BOSS_KEY).Is(RO_GANON_BOSS_KEY_ANY_DUNGEON) ||
             ctx->GetOption(RSK_GANONS_BOSS_KEY).Is(RO_GANON_BOSS_KEY_OVERWORLD)) {
             AddItemToPool(PendingJunkPool, RG_GANONS_CASTLE_BOSS_KEY);
+        }
+
+        if (ctx->GetOption(RSK_GANONS_SOUL).Is(RO_GANONS_SOUL_ANYWHERE) ||
+            ctx->GetOption(RSK_GANONS_SOUL).Is(RO_GANONS_SOUL_ANY_DUNGEON) ||
+            ctx->GetOption(RSK_GANONS_SOUL).Is(RO_GANONS_SOUL_OVERWORLD)) {
+            AddItemToPool(PendingJunkPool, RG_GANON_SOUL);
         }
     }
 
@@ -1239,6 +1246,12 @@ void GenerateItemPool() {
         } else {
             AddItemToMainPool(RG_GANONS_CASTLE_BOSS_KEY);
         }
+
+        if (ctx->GetOption(RSK_GANONS_BOSS_KEY).Get() >= RO_GANON_BOSS_KEY_STONES) {
+            ctx->PlaceItemInLocation(RC_GANON_SOUL, RG_GANON_SOUL);
+         } else if (ctx->GetOption(RSK_GANONS_SOUL).IsNot(RO_GANONS_SOUL_STARTWITH)) {
+            AddItemToMainPool(RG_GANON_SOUL);
+         }
     }
 
     if (ctx->GetOption(RSK_ITEM_POOL).Is(RO_ITEM_POOL_PLENTIFUL)) {

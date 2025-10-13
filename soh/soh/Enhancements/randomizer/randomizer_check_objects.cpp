@@ -237,7 +237,22 @@ void RandomizerCheckObjects::UpdateImGuiVisibility() {
               CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA) !=
                   RO_GANON_BOSS_KEY_STONES &&
               CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA) !=
-                  RO_GANON_BOSS_KEY_TOKENS)) && // ganon boss key wincon
+                  RO_GANON_BOSS_KEY_TOKENS) &&
+                 CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA) !=
+                     RO_GANON_BOSS_KEY_TRIFORCE_PIECES) && // ganon boss key condition
+            (location.GetRandomizerCheck() != RC_GANON_SOUL ||
+             (CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonsSoul"), RO_GANONS_SOUL_STARTWITH) !=
+                  RO_GANONS_SOUL_DUNGEONS &&
+              CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonsSoul"), RO_GANONS_SOUL_STARTWITH) !=
+                  RO_GANONS_SOUL_MEDALLIONS &&
+              CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonsSoul"), RO_GANONS_SOUL_STARTWITH) !=
+                  RO_GANONS_SOUL_REWARDS &&
+              CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonsSoul"), RO_GANONS_SOUL_STARTWITH) !=
+                  RO_GANONS_SOUL_STONES &&
+              CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonsSoul"), RO_GANONS_SOUL_STARTWITH) !=
+                  RO_GANONS_SOUL_TOKENS) &&
+                 CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonsSoul"), RO_GANONS_SOUL_STARTWITH) !=
+                     RO_GANONS_SOUL_TRIFORCE_PIECES) && // ganon's soul condition
             (location.GetRCType() != RCTYPE_GF_KEY && location.GetRandomizerCheck() != RC_TH_FREED_CARPENTERS ||
              (CVarGetInteger(CVAR_RANDOMIZER_SETTING("FortressCarpenters"), RO_GF_CARPENTERS_NORMAL) ==
                   RO_GF_CARPENTERS_FREE &&

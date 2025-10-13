@@ -851,10 +851,10 @@ void DrawItem(ItemTrackerItem item) {
             break;
         case RG_GANON_SOUL:
             actualItemId = item.id;
-            hasItem = OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_SHUFFLE_BOSS_SOULS) ==
-                              RO_BOSS_SOULS_ON_PLUS_GANON
-                          ? Flags_GetRandomizerInf(RAND_INF_GANON_SOUL)
-                          : true;
+            hasItem =
+                OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_GANONS_SOUL) != RO_GANONS_SOUL_STARTWITH
+                    ? Flags_GetRandomizerInf(RAND_INF_GANON_SOUL)
+                    : true;
             itemName = "Ganon's Soul";
             break;
 

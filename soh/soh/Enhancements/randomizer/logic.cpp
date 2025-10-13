@@ -410,7 +410,9 @@ bool Logic::HasProjectile(HasProjectileAge age) {
 }
 
 bool Logic::HasBossSoul(RandomizerGet itemName) {
-    if (!ctx->GetOption(RSK_SHUFFLE_BOSS_SOULS)) {
+    if (itemName == RG_GANON_SOUL && ctx->GetOption(RSK_GANONS_SOUL).IsNot(RO_GANONS_SOUL_STARTWITH)) {
+        return HasItem(itemName);
+    } else if (!ctx->GetOption(RSK_SHUFFLE_BOSS_SOULS)) {
         return true;
     }
     switch (itemName) {
@@ -423,9 +425,6 @@ bool Logic::HasBossSoul(RandomizerGet itemName) {
         case RG_BONGO_BONGO_SOUL:
         case RG_TWINROVA_SOUL:
             return HasItem(itemName);
-        case RG_GANON_SOUL:
-            return ctx->GetOption(RSK_SHUFFLE_BOSS_SOULS).Is(RO_BOSS_SOULS_ON_PLUS_GANON) ? HasItem(RG_GANON_SOUL)
-                                                                                          : true;
         default:
             return false;
     }
@@ -1386,6 +1385,36 @@ bool Logic::CanTriggerGBK() {
                    ctx->GetOption(RSK_GBK_DUNGEON_COUNT).Get();
         case RO_CHECK_TRIGGER_TOKENS:
             return GetGSCount() >= ctx->GetOption(RSK_GBK_TOKEN_COUNT).Get();
+        case RO_CHECK_TRIGGER_TRIFORCE_PIECES:
+            return GetTriforcePieceCount() >= ctx->GetOption(RSK_GBK_TRIFORCE_PIECE_COUNT).Get();
+        default:
+            return false;
+    }
+}
+
+bool Logic::CanTriggerGanonsSoul() {
+    switch (ctx->GanonsSoulCondition()) {
+        case RO_CHECK_TRIGGER_STONES:
+            return StoneCount() + (HasItem(RG_GREG_RUPEE) &&
+                                   ctx->GetOption(RSK_GANONS_SOUL_OPTIONS).Is(RO_CHECK_TRIGGER_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_GANONS_SOUL_STONE_COUNT).Get();
+        case RO_CHECK_TRIGGER_MEDALLIONS:
+            return MedallionCount() + (HasItem(RG_GREG_RUPEE) &&
+                                       ctx->GetOption(RSK_GANONS_SOUL_OPTIONS).Is(RO_CHECK_TRIGGER_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_GANONS_SOUL_MEDALLION_COUNT).Get();
+        case RO_CHECK_TRIGGER_REWARDS:
+            return StoneCount() + MedallionCount() +
+                       (HasItem(RG_GREG_RUPEE) &&
+                        ctx->GetOption(RSK_GANONS_SOUL_OPTIONS).Is(RO_CHECK_TRIGGER_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_GANONS_SOUL_REWARD_COUNT).Get();
+        case RO_CHECK_TRIGGER_DUNGEONS:
+            return DungeonCount() + (HasItem(RG_GREG_RUPEE) &&
+                                     ctx->GetOption(RSK_GANONS_SOUL_OPTIONS).Is(RO_CHECK_TRIGGER_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_GANONS_SOUL_DUNGEON_COUNT).Get();
+        case RO_CHECK_TRIGGER_TOKENS:
+            return GetGSCount() >= ctx->GetOption(RSK_GANONS_SOUL_TOKEN_COUNT).Get();
+        case RO_CHECK_TRIGGER_TRIFORCE_PIECES:
+            return GetTriforcePieceCount() >= ctx->GetOption(RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT).Get();
         default:
             return false;
     }
@@ -2266,6 +2295,10 @@ void Logic::SetEventChkInf(int32_t flag, bool state) {
 
 uint8_t Logic::GetGSCount() {
     return static_cast<uint8_t>(mSaveContext->inventory.gsTokens);
+}
+
+uint8_t Logic::GetTriforcePieceCount() {
+    return mSaveContext->ship.quest.data.randomizer.triforcePiecesCollected;
 }
 
 uint8_t Logic::GetAmmo(uint32_t item) {

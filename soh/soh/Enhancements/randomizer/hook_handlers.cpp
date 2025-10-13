@@ -136,6 +136,40 @@ bool MeetsGBKRequirements() {
             return (CheckDungeonCount() + bonusRewardCount) >= RAND_GET_OPTION(RSK_GBK_DUNGEON_COUNT);
         case RO_GANON_BOSS_KEY_TOKENS:
             return gSaveContext.inventory.gsTokens >= RAND_GET_OPTION(RSK_GBK_TOKEN_COUNT);
+        case RO_GANON_BOSS_KEY_TRIFORCE_PIECES:
+            return gSaveContext.ship.quest.data.randomizer.triforcePiecesCollected >=
+                   RAND_GET_OPTION(RSK_GBK_TRIFORCE_PIECE_COUNT);
+        default:
+            return false;
+    }
+}
+
+bool MeetsGanonsSoulRequirements() {
+    u8 bonusRewardCount = 0;
+    switch (RAND_GET_OPTION(RSK_GANONS_SOUL_OPTIONS)) {
+        case RO_CHECK_TRIGGER_WILDCARD_REWARD:
+        case RO_CHECK_TRIGGER_GREG_REWARD:
+            if (Flags_GetRandomizerInf(RAND_INF_GREG_FOUND)) {
+                bonusRewardCount = 1;
+            }
+            break;
+    }
+
+    switch (RAND_GET_OPTION(RSK_GANONS_SOUL)) {
+        case RO_GANONS_SOUL_STONES:
+            return (CheckStoneCount() + bonusRewardCount) >= RAND_GET_OPTION(RSK_GANONS_SOUL_STONE_COUNT);
+        case RO_GANONS_SOUL_MEDALLIONS:
+            return (CheckMedallionCount() + bonusRewardCount) >= RAND_GET_OPTION(RSK_GANONS_SOUL_MEDALLION_COUNT);
+        case RO_GANONS_SOUL_REWARDS:
+            return (CheckMedallionCount() + CheckStoneCount() + bonusRewardCount) >=
+                   RAND_GET_OPTION(RSK_GANONS_SOUL_REWARD_COUNT);
+        case RO_GANONS_SOUL_DUNGEONS:
+            return (CheckDungeonCount() + bonusRewardCount) >= RAND_GET_OPTION(RSK_GANONS_SOUL_DUNGEON_COUNT);
+        case RO_GANONS_SOUL_TOKENS:
+            return gSaveContext.inventory.gsTokens >= RAND_GET_OPTION(RSK_GANONS_SOUL_TOKEN_COUNT);
+        case RO_GANONS_SOUL_TRIFORCE_PIECES:
+            return gSaveContext.ship.quest.data.randomizer.triforcePiecesCollected >=
+                   RAND_GET_OPTION(RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT);
         default:
             return false;
     }
@@ -413,6 +447,11 @@ void RandomizerOnItemReceiveHandler(GetItemEntry receivedItemEntry) {
     if (!(gSaveContext.inventory.dungeonItems[SCENE_GANONS_TOWER] & 1) && MeetsGBKRequirements()) {
         SPDLOG_INFO("Queuing RC: RC_GANONS_BOSS_KEY");
         randomizerQueuedChecks.push(RC_GANONS_BOSS_KEY);
+    }
+
+    if (!Flags_GetRandomizerInf(RAND_INF_GANON_SOUL) && MeetsGanonsSoulRequirements()) {
+        SPDLOG_INFO("Queuing RC: RC_GANON_SOUL");
+        randomizerQueuedChecks.push(RC_GANON_SOUL);
     }
 }
 
@@ -1751,6 +1790,11 @@ void RandomizerOnVanillaBehaviorHandler(GIVanillaBehavior id, bool* should, va_l
                 SPDLOG_INFO("Queuing RC: RC_GANONS_BOSS_KEY");
                 randomizerQueuedChecks.push(RC_GANONS_BOSS_KEY);
             }
+
+            if (!Flags_GetRandomizerInf(RAND_INF_GANON_SOUL) && MeetsGanonsSoulRequirements()) {
+                SPDLOG_INFO("Queuing RC: RC_GANON_SOUL");
+                randomizerQueuedChecks.push(RC_GANON_SOUL);
+            }
             [[fallthrough]];
         case VB_TRADE_TIMER_ODD_MUSHROOM:
         case VB_TRADE_TIMER_FROG:
@@ -1858,6 +1902,11 @@ void RandomizerOnSceneInitHandler(int16_t sceneNum) {
     if (!(gSaveContext.inventory.dungeonItems[SCENE_GANONS_TOWER] & 1) && MeetsGBKRequirements()) {
         SPDLOG_INFO("Queuing RC: RC_GANONS_BOSS_KEY");
         randomizerQueuedChecks.push(RC_GANONS_BOSS_KEY);
+    }
+
+    if (!Flags_GetRandomizerInf(RAND_INF_GANON_SOUL) && MeetsGanonsSoulRequirements()) {
+        SPDLOG_INFO("Queuing RC: RC_GANON_SOUL");
+        randomizerQueuedChecks.push(RC_GANON_SOUL);
     }
 
     // LACS & Prelude checks
@@ -2106,9 +2155,9 @@ void RandomizerOnActorInitHandler(void* actorRef) {
         Actor_Kill(actor);
     }
 
+    RandomizerInf currentBossSoulRandInf = RAND_INF_MAX;
     if (RAND_GET_OPTION(RSK_SHUFFLE_BOSS_SOULS)) {
         // Boss souls require an additional item (represented by a RAND_INF) to spawn a boss in a particular lair
-        RandomizerInf currentBossSoulRandInf = RAND_INF_MAX;
         switch (gPlayState->sceneNum) {
             case SCENE_DEKU_TREE_BOSS:
                 currentBossSoulRandInf = RAND_INF_GOHMA_SOUL;
@@ -2134,30 +2183,33 @@ void RandomizerOnActorInitHandler(void* actorRef) {
             case SCENE_SPIRIT_TEMPLE_BOSS:
                 currentBossSoulRandInf = RAND_INF_TWINROVA_SOUL;
                 break;
-            case SCENE_GANONDORF_BOSS:
-            case SCENE_GANON_BOSS:
-                if (RAND_GET_OPTION(RSK_SHUFFLE_BOSS_SOULS) == RO_BOSS_SOULS_ON_PLUS_GANON) {
-                    currentBossSoulRandInf = RAND_INF_GANON_SOUL;
-                }
-                break;
             default:
                 break;
         }
+    }
 
-        // Deletes all actors in the boss category if the soul isn't found.
-        // Some actors, like Dark Link, Arwings, and Zora's Sapphire...?, are in this category despite not being actual
-        // bosses, so ignore any "boss" if `currentBossSoulRandInf` doesn't change from RAND_INF_MAX. Iron Knuckle
-        // (Nabooru) in Twinrova's room is a special exception, so exclude knuckles too.
-        if (currentBossSoulRandInf != RAND_INF_MAX) {
-            if (!Flags_GetRandomizerInf(currentBossSoulRandInf) && actor->category == ACTORCAT_BOSS &&
-                actor->id != ACTOR_EN_IK) {
-                Actor_Delete(&gPlayState->actorCtx, actor, gPlayState);
-            }
-            // Special case for Phantom Ganon's horse (and fake), as they're considered "background actors",
-            // but still control the boss fight flow.
-            if (!Flags_GetRandomizerInf(RAND_INF_PHANTOM_GANON_SOUL) && actor->id == ACTOR_EN_FHG) {
-                Actor_Delete(&gPlayState->actorCtx, actor, gPlayState);
-            }
+    if (RAND_GET_OPTION(RSK_GANONS_SOUL) != RO_GANONS_SOUL_STARTWITH) {
+        switch (gPlayState->sceneNum) {
+            case SCENE_GANONDORF_BOSS:
+            case SCENE_GANON_BOSS:
+                currentBossSoulRandInf = RAND_INF_GANON_SOUL;
+                break;
+        }
+    }
+
+    // Deletes all actors in the boss category if the soul isn't found.
+    // Some actors, like Dark Link, Arwings, and Zora's Sapphire...?, are in this category despite not being actual
+    // bosses, so ignore any "boss" if `currentBossSoulRandInf` doesn't change from RAND_INF_MAX. Iron Knuckle
+    // (Nabooru) in Twinrova's room is a special exception, so exclude knuckles too.
+    if (currentBossSoulRandInf != RAND_INF_MAX) {
+        if (!Flags_GetRandomizerInf(currentBossSoulRandInf) && actor->category == ACTORCAT_BOSS &&
+            actor->id != ACTOR_EN_IK) {
+            Actor_Delete(&gPlayState->actorCtx, actor, gPlayState);
+        }
+        // Special case for Phantom Ganon's horse (and fake), as they're considered "background actors",
+        // but still control the boss fight flow.
+        if (!Flags_GetRandomizerInf(RAND_INF_PHANTOM_GANON_SOUL) && actor->id == ACTOR_EN_FHG) {
+            Actor_Delete(&gPlayState->actorCtx, actor, gPlayState);
         }
     }
 
