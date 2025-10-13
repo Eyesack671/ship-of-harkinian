@@ -531,12 +531,12 @@ OptionValue& Context::GetLocationOption(const RandomizerCheck key) {
     return itemLocationTable[key].GetExcludedOption();
 }
 
-RandoOptionLACSCondition Context::LACSCondition() const {
-    return mLACSCondition;
+RandoOptionCheckTrigger Context::GBKCondition() const {
+    return mGBKCondition;
 }
 
-void Context::LACSCondition(RandoOptionLACSCondition lacsCondition) {
-    mLACSCondition = lacsCondition;
+void Context::GBKCondition(RandoOptionCheckTrigger lacsCondition) {
+    mGBKCondition = lacsCondition;
 }
 
 std::shared_ptr<Kaleido> Context::GetKaleido() {

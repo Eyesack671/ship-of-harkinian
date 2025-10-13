@@ -251,13 +251,13 @@ void Settings::CreateOptions() {
     OPT_U8(RSK_KEYSANITY, "Small Key Shuffle", {"Start With", "Vanilla", "Own Dungeon", "Any Dungeon", "Overworld", "Anywhere"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("Keysanity"), mOptionDescriptions[RSK_KEYSANITY], WidgetType::Combobox, RO_DUNGEON_ITEM_LOC_OWN_DUNGEON);
     OPT_U8(RSK_GERUDO_KEYS, "Gerudo Fortress Keys", {"Vanilla", "Any Dungeon", "Overworld", "Anywhere"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GerudoKeys"), mOptionDescriptions[RSK_GERUDO_KEYS], WidgetType::Combobox, RO_GERUDO_KEYS_VANILLA);
     OPT_U8(RSK_BOSS_KEYSANITY, "Boss Key Shuffle", {"Start With", "Vanilla", "Own Dungeon", "Any Dungeon", "Overworld", "Anywhere"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("BossKeysanity"), mOptionDescriptions[RSK_BOSS_KEYSANITY], WidgetType::Combobox, RO_DUNGEON_ITEM_LOC_OWN_DUNGEON);
-    OPT_U8(RSK_GANONS_BOSS_KEY, "Ganon's Boss Key", {"Vanilla", "Own Dungeon", "Start With", "Any Dungeon", "Overworld", "Anywhere", "LACS-Vanilla", "LACS-Stones", "LACS-Medallions", "LACS-Rewards", "LACS-Dungeons", "LACS-Tokens", "100 GS Reward"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), mOptionDescriptions[RSK_GANONS_BOSS_KEY], WidgetType::Combobox, RO_GANON_BOSS_KEY_VANILLA);
-    OPT_U8(RSK_LACS_STONE_COUNT, "GCBK Stone Count", {NumOpts(0, 4)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("LacsStoneCount"), "", WidgetType::Slider, 3, true);
-    OPT_U8(RSK_LACS_MEDALLION_COUNT, "GCBK Medallion Count", {NumOpts(0, 7)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("LacsMedallionCount"), "", WidgetType::Slider, 6, true);
-    OPT_U8(RSK_LACS_REWARD_COUNT, "GCBK Reward Count", {NumOpts(0, 10)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("LacsRewardCount"), "", WidgetType::Slider, 9, true);
-    OPT_U8(RSK_LACS_DUNGEON_COUNT, "GCBK Dungeon Count", {NumOpts(0, 9)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("LacsDungeonCount"), "", WidgetType::Slider, 8, true);
-    OPT_U8(RSK_LACS_TOKEN_COUNT, "GCBK Token Count", {NumOpts(0, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("LacsTokenCount"), "", WidgetType::Slider, 100, true);
-    OPT_U8(RSK_LACS_OPTIONS, "GCBK LACS Reward Options", {"Standard Reward", "Greg as Reward", "Greg as Wildcard"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("LacsRewardOptions"), mOptionDescriptions[RSK_LACS_OPTIONS], WidgetType::Combobox, RO_LACS_STANDARD_REWARD);
+    OPT_U8(RSK_GANONS_BOSS_KEY, "Ganon's Boss Key", {"Vanilla", "Own Dungeon", "Start With", "Any Dungeon", "Overworld", "Anywhere", "Trigger-Stones", "Trigger-Medallions", "Trigger-Rewards", "Trigger-Dungeons", "Trigger-Tokens"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), mOptionDescriptions[RSK_GANONS_BOSS_KEY], WidgetType::Combobox, RO_GANON_BOSS_KEY_VANILLA);
+    OPT_U8(RSK_GBK_STONE_COUNT, "GBK Stone Count", {NumOpts(0, 4)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkStoneCount"), "", WidgetType::Slider, 3, true);
+    OPT_U8(RSK_GBK_MEDALLION_COUNT, "GBK Medallion Count", {NumOpts(0, 7)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkMedallionCount"), "", WidgetType::Slider, 6, true);
+    OPT_U8(RSK_GBK_REWARD_COUNT, "GBK Reward Count", {NumOpts(0, 10)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkRewardCount"), "", WidgetType::Slider, 9, true);
+    OPT_U8(RSK_GBK_DUNGEON_COUNT, "GBK Dungeon Count", {NumOpts(0, 9)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkDungeonCount"), "", WidgetType::Slider, 8, true);
+    OPT_U8(RSK_GBK_TOKEN_COUNT, "GBK Token Count", {NumOpts(0, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkTokenCount"), "", WidgetType::Slider, 100, true);
+    OPT_U8(RSK_GBK_OPTIONS, "GBK Reward Options", {"Standard Reward", "Greg as Reward", "Greg as Wildcard"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkRewardOptions"), mOptionDescriptions[RSK_GBK_OPTIONS], WidgetType::Combobox, RO_CHECK_TRIGGER_STANDARD_REWARD);
     OPT_U8(RSK_KEYRINGS, "Key Rings", {"Off", "Random", "Count", "Selection"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("ShuffleKeyRings"), mOptionDescriptions[RSK_KEYRINGS], WidgetType::Combobox, RO_KEYRINGS_OFF);
     OPT_U8(RSK_KEYRINGS_RANDOM_COUNT, "Keyring Dungeon Count", {NumOpts(0, 9)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("ShuffleKeyRingsRandomCount"), "", WidgetType::Slider, 8);
     OPT_U8(RSK_KEYRINGS_GERUDO_FORTRESS, "Gerudo Fortress Keyring", {"No", "Random", "Yes"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("ShuffleKeyRingsGerudoFortress"), "", WidgetType::Combobox, 0);
@@ -1340,12 +1340,12 @@ void Settings::CreateOptions() {
                                   &mOptions[RSK_GERUDO_KEYS],
                                   &mOptions[RSK_BOSS_KEYSANITY],
                                   &mOptions[RSK_GANONS_BOSS_KEY],
-                                  &mOptions[RSK_LACS_STONE_COUNT],
-                                  &mOptions[RSK_LACS_MEDALLION_COUNT],
-                                  &mOptions[RSK_LACS_DUNGEON_COUNT],
-                                  &mOptions[RSK_LACS_REWARD_COUNT],
-                                  &mOptions[RSK_LACS_TOKEN_COUNT],
-                                  &mOptions[RSK_LACS_OPTIONS],
+                                  &mOptions[RSK_GBK_STONE_COUNT],
+                                  &mOptions[RSK_GBK_MEDALLION_COUNT],
+                                  &mOptions[RSK_GBK_DUNGEON_COUNT],
+                                  &mOptions[RSK_GBK_REWARD_COUNT],
+                                  &mOptions[RSK_GBK_TOKEN_COUNT],
+                                  &mOptions[RSK_GBK_OPTIONS],
                                   &mOptions[RSK_KEYRINGS],
                                   &mOptions[RSK_KEYRINGS_RANDOM_COUNT],
                                   &mOptions[RSK_KEYRINGS_GERUDO_FORTRESS],
@@ -1603,12 +1603,12 @@ void Settings::CreateOptions() {
                                                  &mOptions[RSK_GERUDO_KEYS],
                                                  &mOptions[RSK_BOSS_KEYSANITY],
                                                  &mOptions[RSK_GANONS_BOSS_KEY],
-                                                 &mOptions[RSK_LACS_STONE_COUNT],
-                                                 &mOptions[RSK_LACS_MEDALLION_COUNT],
-                                                 &mOptions[RSK_LACS_DUNGEON_COUNT],
-                                                 &mOptions[RSK_LACS_REWARD_COUNT],
-                                                 &mOptions[RSK_LACS_TOKEN_COUNT],
-                                                 &mOptions[RSK_LACS_OPTIONS],
+                                                 &mOptions[RSK_GBK_STONE_COUNT],
+                                                 &mOptions[RSK_GBK_MEDALLION_COUNT],
+                                                 &mOptions[RSK_GBK_DUNGEON_COUNT],
+                                                 &mOptions[RSK_GBK_REWARD_COUNT],
+                                                 &mOptions[RSK_GBK_TOKEN_COUNT],
+                                                 &mOptions[RSK_GBK_OPTIONS],
                                                  &mOptions[RSK_KEYRINGS],
                                                  &mOptions[RSK_KEYRINGS_RANDOM_COUNT],
                                                  &mOptions[RSK_KEYRINGS_GERUDO_FORTRESS],
@@ -2380,14 +2380,6 @@ void Settings::UpdateOptionProperties() {
     } else {
         mOptions[RSK_FISHING_POLE_HINT].Disable("This option is disabled since the fishing pole is not shuffled.");
     }
-    // Shuffle 100 GS Reward - Force-Enabled if Ganon's Boss Key is on the 100 GS Reward
-    if (CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA) ==
-        RO_GANON_BOSS_KEY_KAK_TOKENS) {
-        mOptions[RSK_SHUFFLE_100_GS_REWARD].Disable(
-            "This option is force-enabled because \"Ganon's Boss Key\" is set to \"100 GS Reward\".");
-    } else {
-        mOptions[RSK_SHUFFLE_100_GS_REWARD].Enable();
-    }
     // Default state for Keyrings GUI
     mOptions[RSK_KEYRINGS].AddFlag(IMFLAG_SEPARATOR_BOTTOM);
     mOptions[RSK_KEYRINGS_RANDOM_COUNT].Hide();
@@ -2448,68 +2440,69 @@ void Settings::UpdateOptionProperties() {
         mOptions[RSK_GANONS_BOSS_KEY].Enable();
     }
     mOptions[RSK_GANONS_BOSS_KEY].RemoveFlag(IMFLAG_SEPARATOR_BOTTOM);
-    mOptions[RSK_LACS_OPTIONS].Hide();
-    mOptions[RSK_LACS_STONE_COUNT].Hide();
-    mOptions[RSK_LACS_MEDALLION_COUNT].Hide();
-    mOptions[RSK_LACS_REWARD_COUNT].Hide();
-    mOptions[RSK_LACS_DUNGEON_COUNT].Hide();
-    mOptions[RSK_LACS_TOKEN_COUNT].Hide();
-    const uint8_t lacsOpts = CVarGetInteger(CVAR_RANDOMIZER_SETTING("LacsRewardOptions"), RO_LACS_STANDARD_REWARD);
+    mOptions[RSK_GBK_OPTIONS].Hide();
+    mOptions[RSK_GBK_STONE_COUNT].Hide();
+    mOptions[RSK_GBK_MEDALLION_COUNT].Hide();
+    mOptions[RSK_GBK_REWARD_COUNT].Hide();
+    mOptions[RSK_GBK_DUNGEON_COUNT].Hide();
+    mOptions[RSK_GBK_TOKEN_COUNT].Hide();
+    const uint8_t gbkOpts =
+        CVarGetInteger(CVAR_RANDOMIZER_SETTING("GbkRewardOptions"), RO_CHECK_TRIGGER_STANDARD_REWARD);
     switch (CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA)) {
-        case RO_GANON_BOSS_KEY_LACS_STONES:
-            mOptions[RSK_LACS_OPTIONS].Unhide();
-            mOptions[RSK_LACS_STONE_COUNT].Unhide();
-            if (lacsOpts == RO_LACS_GREG_REWARD) {
-                if (mOptions[RSK_LACS_STONE_COUNT].GetOptionCount() == 4) {
-                    mOptions[RSK_LACS_STONE_COUNT].ChangeOptions(NumOpts(0, 4));
+        case RO_GANON_BOSS_KEY_STONES:
+            mOptions[RSK_GBK_OPTIONS].Unhide();
+            mOptions[RSK_GBK_STONE_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_GBK_STONE_COUNT].GetOptionCount() == 4) {
+                    mOptions[RSK_GBK_STONE_COUNT].ChangeOptions(NumOpts(0, 4));
                 }
             } else {
-                if (mOptions[RSK_LACS_STONE_COUNT].GetOptionCount() == 5) {
-                    mOptions[RSK_LACS_STONE_COUNT].ChangeOptions(NumOpts(0, 3));
+                if (mOptions[RSK_GBK_STONE_COUNT].GetOptionCount() == 5) {
+                    mOptions[RSK_GBK_STONE_COUNT].ChangeOptions(NumOpts(0, 3));
                 }
             }
             break;
-        case RO_GANON_BOSS_KEY_LACS_MEDALLIONS:
-            mOptions[RSK_LACS_OPTIONS].Unhide();
-            mOptions[RSK_LACS_MEDALLION_COUNT].Unhide();
-            if (lacsOpts == RO_LACS_GREG_REWARD) {
-                if (mOptions[RSK_LACS_MEDALLION_COUNT].GetOptionCount() == 7) {
-                    mOptions[RSK_LACS_MEDALLION_COUNT].ChangeOptions(NumOpts(0, 7));
+        case RO_GANON_BOSS_KEY_MEDALLIONS:
+            mOptions[RSK_GBK_OPTIONS].Unhide();
+            mOptions[RSK_GBK_MEDALLION_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_GBK_MEDALLION_COUNT].GetOptionCount() == 7) {
+                    mOptions[RSK_GBK_MEDALLION_COUNT].ChangeOptions(NumOpts(0, 7));
                 }
             } else {
-                if (mOptions[RSK_LACS_MEDALLION_COUNT].GetOptionCount() == 8) {
-                    mOptions[RSK_LACS_MEDALLION_COUNT].ChangeOptions(NumOpts(0, 6));
+                if (mOptions[RSK_GBK_MEDALLION_COUNT].GetOptionCount() == 8) {
+                    mOptions[RSK_GBK_MEDALLION_COUNT].ChangeOptions(NumOpts(0, 6));
                 }
             }
             break;
-        case RO_GANON_BOSS_KEY_LACS_REWARDS:
-            mOptions[RSK_LACS_OPTIONS].Unhide();
-            mOptions[RSK_LACS_REWARD_COUNT].Unhide();
-            if (lacsOpts == RO_LACS_GREG_REWARD) {
-                if (mOptions[RSK_LACS_REWARD_COUNT].GetOptionCount() == 10) {
-                    mOptions[RSK_LACS_REWARD_COUNT].ChangeOptions(NumOpts(0, 10));
+        case RO_GANON_BOSS_KEY_REWARDS:
+            mOptions[RSK_GBK_OPTIONS].Unhide();
+            mOptions[RSK_GBK_REWARD_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_GBK_REWARD_COUNT].GetOptionCount() == 10) {
+                    mOptions[RSK_GBK_REWARD_COUNT].ChangeOptions(NumOpts(0, 10));
                 }
             } else {
-                if (mOptions[RSK_LACS_REWARD_COUNT].GetOptionCount() == 11) {
-                    mOptions[RSK_LACS_REWARD_COUNT].ChangeOptions(NumOpts(0, 9));
+                if (mOptions[RSK_GBK_REWARD_COUNT].GetOptionCount() == 11) {
+                    mOptions[RSK_GBK_REWARD_COUNT].ChangeOptions(NumOpts(0, 9));
                 }
             }
             break;
-        case RO_GANON_BOSS_KEY_LACS_DUNGEONS:
-            mOptions[RSK_LACS_OPTIONS].Unhide();
-            mOptions[RSK_LACS_DUNGEON_COUNT].Unhide();
-            if (lacsOpts == RO_LACS_GREG_REWARD) {
-                if (mOptions[RSK_LACS_DUNGEON_COUNT].GetOptionCount() == 9) {
-                    mOptions[RSK_LACS_DUNGEON_COUNT].ChangeOptions(NumOpts(0, 9));
+        case RO_GANON_BOSS_KEY_DUNGEONS:
+            mOptions[RSK_GBK_OPTIONS].Unhide();
+            mOptions[RSK_GBK_DUNGEON_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_GBK_DUNGEON_COUNT].GetOptionCount() == 9) {
+                    mOptions[RSK_GBK_DUNGEON_COUNT].ChangeOptions(NumOpts(0, 9));
                 }
             } else {
-                if (mOptions[RSK_LACS_DUNGEON_COUNT].GetOptionCount() == 10) {
-                    mOptions[RSK_LACS_DUNGEON_COUNT].ChangeOptions(NumOpts(0, 8));
+                if (mOptions[RSK_GBK_DUNGEON_COUNT].GetOptionCount() == 10) {
+                    mOptions[RSK_GBK_DUNGEON_COUNT].ChangeOptions(NumOpts(0, 8));
                 }
             }
             break;
-        case RO_GANON_BOSS_KEY_LACS_TOKENS:
-            mOptions[RSK_LACS_TOKEN_COUNT].Unhide();
+        case RO_GANON_BOSS_KEY_TOKENS:
+            mOptions[RSK_GBK_TOKEN_COUNT].Unhide();
             break;
         default:
             mOptions[RSK_GANONS_BOSS_KEY].AddFlag(IMFLAG_SEPARATOR_BOTTOM);
@@ -2580,11 +2573,6 @@ void Context::FinalizeSettings(const std::set<RandomizerCheck>& excludedLocation
     // With certain access settings, the seed is only beatable if Starting Age is set to Child.
     if (mOptions[RSK_DOOR_OF_TIME].Is(RO_DOOROFTIME_CLOSED) && !mOptions[RSK_SHUFFLE_OCARINA]) {
         mOptions[RSK_STARTING_AGE].Set(RO_AGE_CHILD);
-    }
-
-    // Force 100 GS Shuffle if that's where Ganon's Boss Key is
-    if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_KAK_TOKENS)) {
-        mOptions[RSK_SHUFFLE_100_GS_REWARD].Set(1);
     }
 
     // If we only have MQ, set all dungeons to MQ
@@ -2909,18 +2897,18 @@ void Context::FinalizeSettings(const std::set<RandomizerCheck>& excludedLocation
 
     // TODO: Random Starting Time
 
-    if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_LACS_STONES)) {
-        mLACSCondition = RO_LACS_STONES;
-    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_LACS_MEDALLIONS)) {
-        mLACSCondition = RO_LACS_MEDALLIONS;
-    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_LACS_REWARDS)) {
-        mLACSCondition = RO_LACS_REWARDS;
-    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_LACS_DUNGEONS)) {
-        mLACSCondition = RO_LACS_DUNGEONS;
-    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_LACS_TOKENS)) {
-        mLACSCondition = RO_LACS_TOKENS;
+    if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_STONES)) {
+        mGBKCondition = RO_CHECK_TRIGGER_STONES;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_MEDALLIONS)) {
+        mGBKCondition = RO_CHECK_TRIGGER_MEDALLIONS;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_REWARDS)) {
+        mGBKCondition = RO_CHECK_TRIGGER_REWARDS;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_DUNGEONS)) {
+        mGBKCondition = RO_CHECK_TRIGGER_DUNGEONS;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_TOKENS)) {
+        mGBKCondition = RO_CHECK_TRIGGER_TOKENS;
     } else {
-        mLACSCondition = RO_LACS_NONE;
+        mGBKCondition = RO_CHECK_TRIGGER_NONE;
     }
 
     if (!mOptions[RSK_SHUFFLE_WARP_SONGS]) {

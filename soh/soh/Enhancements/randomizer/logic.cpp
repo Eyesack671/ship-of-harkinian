@@ -1366,26 +1366,26 @@ bool Logic::CanBuildRainbowBridge() {
            (ctx->GetOption(RSK_RAINBOW_BRIDGE).Is(RO_BRIDGE_GREG) && HasItem(RG_GREG_RUPEE));
 }
 
-bool Logic::CanTriggerLACS() {
-    switch (ctx->LACSCondition()) {
-        case RO_LACS_STONES:
+bool Logic::CanTriggerGBK() {
+    switch (ctx->GBKCondition()) {
+        case RO_CHECK_TRIGGER_STONES:
             return StoneCount() +
-                       (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_LACS_OPTIONS).Is(RO_LACS_GREG_REWARD)) >=
-                   ctx->GetOption(RSK_LACS_STONE_COUNT).Get();
-        case RO_LACS_MEDALLIONS:
+                       (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_GBK_OPTIONS).Is(RO_CHECK_TRIGGER_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_GBK_STONE_COUNT).Get();
+        case RO_CHECK_TRIGGER_MEDALLIONS:
             return MedallionCount() +
-                       (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_LACS_OPTIONS).Is(RO_LACS_GREG_REWARD)) >=
-                   ctx->GetOption(RSK_LACS_MEDALLION_COUNT).Get();
-        case RO_LACS_REWARDS:
+                       (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_GBK_OPTIONS).Is(RO_CHECK_TRIGGER_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_GBK_MEDALLION_COUNT).Get();
+        case RO_CHECK_TRIGGER_REWARDS:
             return StoneCount() + MedallionCount() +
-                       (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_LACS_OPTIONS).Is(RO_LACS_GREG_REWARD)) >=
-                   ctx->GetOption(RSK_LACS_REWARD_COUNT).Get();
-        case RO_LACS_DUNGEONS:
+                       (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_GBK_OPTIONS).Is(RO_CHECK_TRIGGER_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_GBK_REWARD_COUNT).Get();
+        case RO_CHECK_TRIGGER_DUNGEONS:
             return DungeonCount() +
-                       (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_LACS_OPTIONS).Is(RO_LACS_GREG_REWARD)) >=
-                   ctx->GetOption(RSK_LACS_DUNGEON_COUNT).Get();
-        case RO_LACS_TOKENS:
-            return GetGSCount() >= ctx->GetOption(RSK_LACS_TOKEN_COUNT).Get();
+                       (HasItem(RG_GREG_RUPEE) && ctx->GetOption(RSK_GBK_OPTIONS).Is(RO_CHECK_TRIGGER_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_GBK_DUNGEON_COUNT).Get();
+        case RO_CHECK_TRIGGER_TOKENS:
+            return GetGSCount() >= ctx->GetOption(RSK_GBK_TOKEN_COUNT).Get();
         default:
             return false;
     }

@@ -229,18 +229,15 @@ void RandomizerCheckObjects::UpdateImGuiVisibility() {
                  RO_GANON_BOSS_KEY_VANILLA) && // vanilla ganon boss key
             (location.GetRandomizerCheck() != RC_GANONS_BOSS_KEY ||
              (CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA) !=
-                  RO_GANON_BOSS_KEY_LACS_DUNGEONS &&
+                  RO_GANON_BOSS_KEY_DUNGEONS &&
               CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA) !=
-                  RO_GANON_BOSS_KEY_LACS_MEDALLIONS &&
+                  RO_GANON_BOSS_KEY_MEDALLIONS &&
               CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA) !=
-                  RO_GANON_BOSS_KEY_LACS_REWARDS &&
+                  RO_GANON_BOSS_KEY_REWARDS &&
               CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA) !=
-                  RO_GANON_BOSS_KEY_LACS_STONES &&
+                  RO_GANON_BOSS_KEY_STONES &&
               CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA) !=
-                  RO_GANON_BOSS_KEY_LACS_TOKENS)) && // ganon boss key wincon
-            (location.GetRandomizerCheck() != RC_KAK_100_GOLD_SKULLTULA_REWARD ||
-             CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA) !=
-                 RO_GANON_BOSS_KEY_KAK_TOKENS) && // 100 skull reward ganon boss key
+                  RO_GANON_BOSS_KEY_TOKENS)) && // ganon boss key wincon
             (location.GetRCType() != RCTYPE_GF_KEY && location.GetRandomizerCheck() != RC_TH_FREED_CARPENTERS ||
              (CVarGetInteger(CVAR_RANDOMIZER_SETTING("FortressCarpenters"), RO_GF_CARPENTERS_NORMAL) ==
                   RO_GF_CARPENTERS_FREE &&

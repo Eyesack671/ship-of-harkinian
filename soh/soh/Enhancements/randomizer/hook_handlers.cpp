@@ -113,33 +113,29 @@ RandomizerCheck GetRandomizerCheckFromSceneFlag(int16_t sceneNum, int16_t flagTy
     return RC_UNKNOWN_CHECK;
 }
 
-static u8 CheckLACSRewardCount() {
-    u8 lacsRewardCount = 0;
-
-    switch (RAND_GET_OPTION(RSK_LACS_OPTIONS)) {
-        case RO_LACS_WILDCARD_REWARD:
-        case RO_LACS_GREG_REWARD:
+bool MeetsGBKRequirements() {
+    u8 bonusRewardCount = 0;
+    switch (RAND_GET_OPTION(RSK_GBK_OPTIONS)) {
+        case RO_CHECK_TRIGGER_WILDCARD_REWARD:
+        case RO_CHECK_TRIGGER_GREG_REWARD:
             if (Flags_GetRandomizerInf(RAND_INF_GREG_FOUND)) {
-                lacsRewardCount += 1;
+                bonusRewardCount = 1;
             }
             break;
     }
-    return lacsRewardCount;
-}
 
-bool MeetsLACSRequirements() {
     switch (RAND_GET_OPTION(RSK_GANONS_BOSS_KEY)) {
-        case RO_GANON_BOSS_KEY_LACS_STONES:
-            return (CheckStoneCount() + CheckLACSRewardCount()) >= RAND_GET_OPTION(RSK_LACS_STONE_COUNT);
-        case RO_GANON_BOSS_KEY_LACS_MEDALLIONS:
-            return (CheckMedallionCount() + CheckLACSRewardCount()) >= RAND_GET_OPTION(RSK_LACS_MEDALLION_COUNT);
-        case RO_GANON_BOSS_KEY_LACS_REWARDS:
-            return (CheckMedallionCount() + CheckStoneCount() + CheckLACSRewardCount()) >=
-                   RAND_GET_OPTION(RSK_LACS_REWARD_COUNT);
-        case RO_GANON_BOSS_KEY_LACS_DUNGEONS:
-            return (CheckDungeonCount() + CheckLACSRewardCount()) >= RAND_GET_OPTION(RSK_LACS_DUNGEON_COUNT);
-        case RO_GANON_BOSS_KEY_LACS_TOKENS:
-            return gSaveContext.inventory.gsTokens >= RAND_GET_OPTION(RSK_LACS_TOKEN_COUNT);
+        case RO_GANON_BOSS_KEY_STONES:
+            return (CheckStoneCount() + bonusRewardCount) >= RAND_GET_OPTION(RSK_GBK_STONE_COUNT);
+        case RO_GANON_BOSS_KEY_MEDALLIONS:
+            return (CheckMedallionCount() + bonusRewardCount) >= RAND_GET_OPTION(RSK_GBK_MEDALLION_COUNT);
+        case RO_GANON_BOSS_KEY_REWARDS:
+            return (CheckMedallionCount() + CheckStoneCount() + bonusRewardCount) >=
+                   RAND_GET_OPTION(RSK_GBK_REWARD_COUNT);
+        case RO_GANON_BOSS_KEY_DUNGEONS:
+            return (CheckDungeonCount() + bonusRewardCount) >= RAND_GET_OPTION(RSK_GBK_DUNGEON_COUNT);
+        case RO_GANON_BOSS_KEY_TOKENS:
+            return gSaveContext.inventory.gsTokens >= RAND_GET_OPTION(RSK_GBK_TOKEN_COUNT);
         default:
             return false;
     }
@@ -414,7 +410,7 @@ void RandomizerOnItemReceiveHandler(GetItemEntry receivedItemEntry) {
         });
     }
 
-    if (!(gSaveContext.inventory.dungeonItems[SCENE_GANONS_TOWER] & 1) && MeetsLACSRequirements()) {
+    if (!(gSaveContext.inventory.dungeonItems[SCENE_GANONS_TOWER] & 1) && MeetsGBKRequirements()) {
         SPDLOG_INFO("Queuing RC: RC_GANONS_BOSS_KEY");
         randomizerQueuedChecks.push(RC_GANONS_BOSS_KEY);
     }
@@ -1751,7 +1747,7 @@ void RandomizerOnVanillaBehaviorHandler(GIVanillaBehavior id, bool* should, va_l
             break;
         }
         case VB_FREEZE_ON_SKULL_TOKEN:
-            if (!(gSaveContext.inventory.dungeonItems[SCENE_GANONS_TOWER] & 1) && MeetsLACSRequirements()) {
+            if (!(gSaveContext.inventory.dungeonItems[SCENE_GANONS_TOWER] & 1) && MeetsGBKRequirements()) {
                 SPDLOG_INFO("Queuing RC: RC_GANONS_BOSS_KEY");
                 randomizerQueuedChecks.push(RC_GANONS_BOSS_KEY);
             }
@@ -1856,6 +1852,12 @@ void RandomizerOnSceneInitHandler(int16_t sceneNum) {
 
         // Handle updated link spawn positions
         Entrance_OverrideSpawnScene(sceneNum, gPlayState->curSpawn);
+    }
+
+    // Check here in case queued item got lost by poorly timed save & quit
+    if (!(gSaveContext.inventory.dungeonItems[SCENE_GANONS_TOWER] & 1) && MeetsGBKRequirements()) {
+        SPDLOG_INFO("Queuing RC: RC_GANONS_BOSS_KEY");
+        randomizerQueuedChecks.push(RC_GANONS_BOSS_KEY);
     }
 
     // LACS & Prelude checks

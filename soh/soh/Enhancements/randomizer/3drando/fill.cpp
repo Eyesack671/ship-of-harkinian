@@ -254,14 +254,14 @@ static int GetMaxGSCount() {
     auto ctx = Rando::Context::GetInstance();
     // If bridge or LACS is set to tokens, get how many are required
     int maxBridge = 0;
-    int maxLACS = 0;
+    int maxGBK = 0;
     if (ctx->GetOption(RSK_RAINBOW_BRIDGE).Is(RO_BRIDGE_TOKENS)) {
         maxBridge = ctx->GetOption(RSK_RAINBOW_BRIDGE_TOKEN_COUNT).Get();
     }
-    if (ctx->GetOption(RSK_GANONS_BOSS_KEY).Is(RO_GANON_BOSS_KEY_LACS_TOKENS)) {
-        maxLACS = ctx->GetOption(RSK_LACS_TOKEN_COUNT).Get();
+    if (ctx->GetOption(RSK_GANONS_BOSS_KEY).Is(RO_GANON_BOSS_KEY_TOKENS)) {
+        maxGBK = ctx->GetOption(RSK_GBK_TOKEN_COUNT).Get();
     }
-    maxBridge = std::max(maxBridge, maxLACS);
+    maxBridge = std::max(maxBridge, maxGBK);
     // Get the max amount of GS which could be useful from token reward locations
     int maxUseful = 0;
     // If the highest advancement item is a token, we know it is useless since it won't lead to an otherwise useful item
