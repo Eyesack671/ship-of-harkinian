@@ -1420,6 +1420,34 @@ bool Logic::CanTriggerGanonsSoul() {
     }
 }
 
+bool Logic::CanTriggerWincon() {
+    switch (ctx->WinCondition()) {
+        case RO_WINCON_STONES:
+            return StoneCount() + (HasItem(RG_GREG_RUPEE) &&
+                                   ctx->GetOption(RSK_WINCON_OPTIONS).Is(RO_CHECK_TRIGGER_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_WINCON_STONE_COUNT).Get();
+        case RO_WINCON_MEDALLIONS:
+            return MedallionCount() + (HasItem(RG_GREG_RUPEE) &&
+                                       ctx->GetOption(RSK_WINCON_OPTIONS).Is(RO_CHECK_TRIGGER_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_WINCON_MEDALLION_COUNT).Get();
+        case RO_WINCON_REWARDS:
+            return StoneCount() + MedallionCount() +
+                       (HasItem(RG_GREG_RUPEE) &&
+                        ctx->GetOption(RSK_WINCON_OPTIONS).Is(RO_CHECK_TRIGGER_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_WINCON_REWARD_COUNT).Get();
+        case RO_WINCON_DUNGEONS:
+            return DungeonCount() + (HasItem(RG_GREG_RUPEE) &&
+                                     ctx->GetOption(RSK_WINCON_OPTIONS).Is(RO_CHECK_TRIGGER_GREG_REWARD)) >=
+                   ctx->GetOption(RSK_WINCON_DUNGEON_COUNT).Get();
+        case RO_WINCON_TOKENS:
+            return GetGSCount() >= ctx->GetOption(RSK_WINCON_TOKEN_COUNT).Get();
+        case RO_WINCON_TRIFORCE_PIECES:
+            return GetTriforcePieceCount() >= ctx->GetOption(RSK_WINCON_TRIFORCE_PIECE_COUNT).Get();
+        default:
+            return false;
+    }
+}
+
 bool Logic::SmallKeys(s16 scene, uint8_t requiredAmount) {
     if (HasItem(RG_SKELETON_KEY)) {
         return true;

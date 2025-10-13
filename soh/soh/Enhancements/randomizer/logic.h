@@ -107,6 +107,7 @@ class Logic {
     bool CanBuildRainbowBridge();
     bool CanTriggerGBK();
     bool CanTriggerGanonsSoul();
+    bool CanTriggerWincon();
     bool IsFireLoopLocked();
     void Reset(bool resetSaveContext = true);
     void SetContext(std::shared_ptr<Context> _ctx);

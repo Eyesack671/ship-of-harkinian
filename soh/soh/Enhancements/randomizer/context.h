@@ -107,6 +107,7 @@ class Context {
      */
     RandoOptionCheckTrigger GBKCondition() const;
     RandoOptionCheckTrigger GanonsSoulCondition() const;
+    RandoOptionWincon WinCondition() const;
 
     /**
      * @brief Sets the resolved GBK check condition.
@@ -116,6 +117,7 @@ class Context {
      */
     void GBKCondition(RandoOptionCheckTrigger condition);
     void GanonsSoulCondition(RandoOptionCheckTrigger condition);
+    void WinCondition(RandoOptionWincon condition);
 
     GetItemEntry GetFinalGIEntry(RandomizerCheck rc, bool checkObtainability = true, GetItemID ogItemId = GI_NONE);
     void ParseSpoiler(const char* spoilerFileName);
@@ -187,6 +189,7 @@ class Context {
     std::array<OptionValue, RT_MAX> mTrickOptions;
     RandoOptionCheckTrigger mGBKCondition = RO_CHECK_TRIGGER_NONE;
     RandoOptionCheckTrigger mGanonsSoulCondition = RO_CHECK_TRIGGER_NONE;
+    RandoOptionWincon mWinCondition = RO_WINCON_DEFEAT_GANON;
     std::shared_ptr<EntranceShuffler> mEntranceShuffler;
     std::shared_ptr<Dungeons> mDungeons;
     std::shared_ptr<Logic> mLogic;

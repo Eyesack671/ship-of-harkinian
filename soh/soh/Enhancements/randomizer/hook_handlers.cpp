@@ -175,6 +175,37 @@ bool MeetsGanonsSoulRequirements() {
     }
 }
 
+bool MeetsWinconRequirements() {
+    u8 bonusRewardCount = 0;
+    switch (RAND_GET_OPTION(RSK_WINCON_OPTIONS)) {
+        case RO_CHECK_TRIGGER_WILDCARD_REWARD:
+        case RO_CHECK_TRIGGER_GREG_REWARD:
+            if (Flags_GetRandomizerInf(RAND_INF_GREG_FOUND)) {
+                bonusRewardCount = 1;
+            }
+            break;
+    }
+
+    switch (RAND_GET_OPTION(RSK_GANONS_SOUL)) {
+        case RO_WINCON_STONES:
+            return (CheckStoneCount() + bonusRewardCount) >= RAND_GET_OPTION(RSK_GANONS_SOUL_STONE_COUNT);
+        case RO_WINCON_MEDALLIONS:
+            return (CheckMedallionCount() + bonusRewardCount) >= RAND_GET_OPTION(RSK_GANONS_SOUL_MEDALLION_COUNT);
+        case RO_WINCON_REWARDS:
+            return (CheckMedallionCount() + CheckStoneCount() + bonusRewardCount) >=
+                   RAND_GET_OPTION(RSK_GANONS_SOUL_REWARD_COUNT);
+        case RO_WINCON_DUNGEONS:
+            return (CheckDungeonCount() + bonusRewardCount) >= RAND_GET_OPTION(RSK_GANONS_SOUL_DUNGEON_COUNT);
+        case RO_WINCON_TOKENS:
+            return gSaveContext.inventory.gsTokens >= RAND_GET_OPTION(RSK_GANONS_SOUL_TOKEN_COUNT);
+        case RO_WINCON_TRIFORCE_PIECES:
+            return gSaveContext.ship.quest.data.randomizer.triforcePiecesCollected >=
+                   RAND_GET_OPTION(RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT);
+        default:
+            return false;
+    }
+}
+
 bool CompletedAllTrials() {
     return Flags_GetEventChkInf(EVENTCHKINF_COMPLETED_WATER_TRIAL) &&
            Flags_GetEventChkInf(EVENTCHKINF_COMPLETED_LIGHT_TRIAL) &&
@@ -186,63 +217,55 @@ bool CompletedAllTrials() {
 
 bool MeetsRainbowBridgeRequirements() {
     switch (RAND_GET_OPTION(RSK_RAINBOW_BRIDGE)) {
-        case RO_BRIDGE_VANILLA: {
-            if (CHECK_QUEST_ITEM(QUEST_MEDALLION_SPIRIT) && CHECK_QUEST_ITEM(QUEST_MEDALLION_SHADOW) &&
-                (INV_CONTENT(ITEM_ARROW_LIGHT) == ITEM_ARROW_LIGHT)) {
-                return true;
-            }
-            break;
-        }
-        case RO_BRIDGE_STONES: {
-            if ((CheckStoneCount() + CheckBridgeRewardCount()) >= RAND_GET_OPTION(RSK_RAINBOW_BRIDGE_STONE_COUNT)) {
-                return true;
-            }
-            break;
-        }
-        case RO_BRIDGE_MEDALLIONS: {
-            if ((CheckMedallionCount() + CheckBridgeRewardCount()) >=
-                RAND_GET_OPTION(RSK_RAINBOW_BRIDGE_MEDALLION_COUNT)) {
-                return true;
-            }
-            break;
-        }
-        case RO_BRIDGE_DUNGEON_REWARDS: {
-            if ((CheckMedallionCount() + CheckStoneCount() + CheckBridgeRewardCount()) >=
-                RAND_GET_OPTION(RSK_RAINBOW_BRIDGE_REWARD_COUNT)) {
-                return true;
-            }
-            break;
-        }
-        case RO_BRIDGE_DUNGEONS: {
-            if ((CheckDungeonCount() + CheckBridgeRewardCount()) >= RAND_GET_OPTION(RSK_RAINBOW_BRIDGE_DUNGEON_COUNT)) {
-                return true;
-            }
-            break;
-        }
-        case RO_BRIDGE_TOKENS: {
-            if (gSaveContext.inventory.gsTokens >= RAND_GET_OPTION(RSK_RAINBOW_BRIDGE_TOKEN_COUNT)) {
-                return true;
-            }
-            break;
-        }
-        case RO_BRIDGE_GREG: {
-            if (Flags_GetRandomizerInf(RAND_INF_GREG_FOUND)) {
-                return true;
-            }
-            break;
-        }
-        case RO_BRIDGE_ALWAYS_OPEN: {
+        case RO_BRIDGE_VANILLA:
+            return CHECK_QUEST_ITEM(QUEST_MEDALLION_SPIRIT) && CHECK_QUEST_ITEM(QUEST_MEDALLION_SHADOW) &&
+                   INV_CONTENT(ITEM_ARROW_LIGHT) == ITEM_ARROW_LIGHT;
+        case RO_BRIDGE_STONES:
+            return (CheckStoneCount() + CheckBridgeRewardCount()) >= RAND_GET_OPTION(RSK_RAINBOW_BRIDGE_STONE_COUNT);
+        case RO_BRIDGE_MEDALLIONS:
+            return (CheckMedallionCount() + CheckBridgeRewardCount()) >=
+                   RAND_GET_OPTION(RSK_RAINBOW_BRIDGE_MEDALLION_COUNT);
+        case RO_BRIDGE_DUNGEON_REWARDS:
+            return (CheckMedallionCount() + CheckStoneCount() + CheckBridgeRewardCount()) >=
+                   RAND_GET_OPTION(RSK_RAINBOW_BRIDGE_REWARD_COUNT);
+        case RO_BRIDGE_DUNGEONS:
+            return (CheckDungeonCount() + CheckBridgeRewardCount()) >=
+                   RAND_GET_OPTION(RSK_RAINBOW_BRIDGE_DUNGEON_COUNT);
+        case RO_BRIDGE_TOKENS:
+            return gSaveContext.inventory.gsTokens >= RAND_GET_OPTION(RSK_RAINBOW_BRIDGE_TOKEN_COUNT);
+        case RO_BRIDGE_TRIFORCE_PIECES:
+            return gSaveContext.ship.quest.data.randomizer.triforcePiecesCollected >=
+                   RAND_GET_OPTION(RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT);
+        case RO_BRIDGE_GREG:
+            return Flags_GetRandomizerInf(RAND_INF_GREG_FOUND);
+        case RO_BRIDGE_ALWAYS_OPEN:
             return true;
-        }
+        default:
+            return false;
     }
-
-    return false;
 }
 
 // Todo Move this to randomizer context, clear it out on save load etc
 static std::queue<RandomizerCheck> randomizerQueuedChecks;
 static RandomizerCheck randomizerQueuedCheck = RC_UNKNOWN_CHECK;
 static GetItemEntry randomizerQueuedItemEntry = GET_ITEM_NONE;
+
+void CheckTriggers() {
+    if (!(gSaveContext.inventory.dungeonItems[SCENE_GANONS_TOWER] & 1) && MeetsGBKRequirements()) {
+        SPDLOG_INFO("Queuing RC: RC_GANONS_BOSS_KEY");
+        randomizerQueuedChecks.push(RC_GANONS_BOSS_KEY);
+    }
+
+    if (!Flags_GetRandomizerInf(RAND_INF_GANON_SOUL) && MeetsGanonsSoulRequirements()) {
+        SPDLOG_INFO("Queuing RC: RC_GANON_SOUL");
+        randomizerQueuedChecks.push(RC_GANON_SOUL);
+    }
+
+    if (MeetsWinconRequirements()) {
+        SPDLOG_INFO("Queuing RC: RC_WINCON");
+        randomizerQueuedChecks.push(RC_WINCON);
+    }
+}
 
 void RandomizerOnFlagSetHandler(int16_t flagType, int16_t flag) {
     // Consume adult trade items
@@ -444,15 +467,7 @@ void RandomizerOnItemReceiveHandler(GetItemEntry receivedItemEntry) {
         });
     }
 
-    if (!(gSaveContext.inventory.dungeonItems[SCENE_GANONS_TOWER] & 1) && MeetsGBKRequirements()) {
-        SPDLOG_INFO("Queuing RC: RC_GANONS_BOSS_KEY");
-        randomizerQueuedChecks.push(RC_GANONS_BOSS_KEY);
-    }
-
-    if (!Flags_GetRandomizerInf(RAND_INF_GANON_SOUL) && MeetsGanonsSoulRequirements()) {
-        SPDLOG_INFO("Queuing RC: RC_GANON_SOUL");
-        randomizerQueuedChecks.push(RC_GANON_SOUL);
-    }
+    CheckTriggers();
 }
 
 void EnExItem_DrawRandomizedItem(EnExItem* enExItem, PlayState* play) {
@@ -1579,6 +1594,11 @@ void RandomizerOnVanillaBehaviorHandler(GIVanillaBehavior id, bool* should, va_l
             }
             break;
         }
+        case VB_SLAY_GANON:
+            if (OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_WINCON_OPTIONS) != RO_WINCON_DEFEAT_GANON) {
+                // TODO blue warp
+                *should = false;
+            }
         case VB_DRAW_AMMO_COUNT: {
             s16 item = *va_arg(args, s16*);
             // don't draw ammo count if you have the infinite upgrade
@@ -1629,8 +1649,8 @@ void RandomizerOnVanillaBehaviorHandler(GIVanillaBehavior id, bool* should, va_l
         }
         case VB_SKIP_SCARECROWS_SONG: {
             int ocarinaButtonCount = 0;
-            for (int i = VB_HAVE_OCARINA_NOTE_A4; i <= VB_HAVE_OCARINA_NOTE_F4; i++) {
-                if (GameInteractor_Should((GIVanillaBehavior)i, true)) {
+            for (int i = RAND_INF_HAS_OCARINA_A; i <= RAND_INF_HAS_OCARINA_C_RIGHT; i++) {
+                if (Flags_GetRandomizerInf((RandomizerInf)i)) {
                     ocarinaButtonCount++;
                 }
             }
@@ -1786,15 +1806,7 @@ void RandomizerOnVanillaBehaviorHandler(GIVanillaBehavior id, bool* should, va_l
             break;
         }
         case VB_FREEZE_ON_SKULL_TOKEN:
-            if (!(gSaveContext.inventory.dungeonItems[SCENE_GANONS_TOWER] & 1) && MeetsGBKRequirements()) {
-                SPDLOG_INFO("Queuing RC: RC_GANONS_BOSS_KEY");
-                randomizerQueuedChecks.push(RC_GANONS_BOSS_KEY);
-            }
-
-            if (!Flags_GetRandomizerInf(RAND_INF_GANON_SOUL) && MeetsGanonsSoulRequirements()) {
-                SPDLOG_INFO("Queuing RC: RC_GANON_SOUL");
-                randomizerQueuedChecks.push(RC_GANON_SOUL);
-            }
+            CheckTriggers();
             [[fallthrough]];
         case VB_TRADE_TIMER_ODD_MUSHROOM:
         case VB_TRADE_TIMER_FROG:
@@ -1899,15 +1911,7 @@ void RandomizerOnSceneInitHandler(int16_t sceneNum) {
     }
 
     // Check here in case queued item got lost by poorly timed save & quit
-    if (!(gSaveContext.inventory.dungeonItems[SCENE_GANONS_TOWER] & 1) && MeetsGBKRequirements()) {
-        SPDLOG_INFO("Queuing RC: RC_GANONS_BOSS_KEY");
-        randomizerQueuedChecks.push(RC_GANONS_BOSS_KEY);
-    }
-
-    if (!Flags_GetRandomizerInf(RAND_INF_GANON_SOUL) && MeetsGanonsSoulRequirements()) {
-        SPDLOG_INFO("Queuing RC: RC_GANON_SOUL");
-        randomizerQueuedChecks.push(RC_GANON_SOUL);
-    }
+    CheckTriggers();
 
     // LACS & Prelude checks
     static uint32_t updateHook = 0;

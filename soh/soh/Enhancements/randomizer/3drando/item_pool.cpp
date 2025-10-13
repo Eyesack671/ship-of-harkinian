@@ -505,16 +505,21 @@ void GenerateItemPool() {
     if (ctx->GetOption(RSK_TRIFORCE_HUNT)) {
         ctx->possibleIceTrapModels.push_back(RG_TRIFORCE_PIECE);
         AddItemToMainPool(RG_TRIFORCE_PIECE, (ctx->GetOption(RSK_TRIFORCE_HUNT_PIECES_TOTAL).Get() + 1));
-        ctx->PlaceItemInLocation(RC_TRIFORCE_COMPLETED, RG_TRIFORCE); // Win condition
-        ctx->PlaceItemInLocation(RC_GANON, GetJunkItem(), false, true);
+    }
+
+    if (ctx->GetOption(RSK_WINCON).Is(RO_WINCON_DEFEAT_GANON)) {
+        ctx->PlaceItemInLocation(RC_GANON, RG_TRIFORCE);
+    } else if (ctx->GetOption(RSK_WINCON).Is(RO_WINCON_ANYWHERE)) {
+        AddItemToMainPool(RG_TRIFORCE);
     } else {
-        ctx->PlaceItemInLocation(RC_GANON, RG_TRIFORCE); // Win condition
+        ctx->PlaceItemInLocation(RC_WINCON, RG_TRIFORCE);
     }
 
     // Fixed item locations
     ctx->PlaceItemInLocation(RC_HC_ZELDAS_LETTER, RG_ZELDAS_LETTER);
     ctx->PlaceItemInLocation(RC_GANONS_BOSS_KEY, RG_BLUE_RUPEE); // placeholder, filled by setting
     ctx->PlaceItemInLocation(RC_GANON_SOUL, RG_BLUE_RUPEE);      // placeholder, filled by setting
+    ctx->PlaceItemInLocation(RC_WINCON, RG_BLUE_RUPEE);          // placeholder, filled by setting
 
     if (ctx->GetOption(RSK_SHUFFLE_KOKIRI_SWORD)) {
         AddItemToMainPool(RG_KOKIRI_SWORD);
@@ -1238,20 +1243,18 @@ void GenerateItemPool() {
         AddItemToMainPool(RG_SHADOW_TEMPLE_BOSS_KEY);
     }
 
-    if (!ctx->GetOption(RSK_TRIFORCE_HUNT)) { // Don't add GBK to the pool at all for Triforce Hunt.
-        if (ctx->GetOption(RSK_GANONS_BOSS_KEY).Is(RO_GANON_BOSS_KEY_VANILLA)) {
-            ctx->PlaceItemInLocation(RC_GANONS_TOWER_BOSS_KEY_CHEST, RG_GANONS_CASTLE_BOSS_KEY);
-        } else if (ctx->GetOption(RSK_GANONS_BOSS_KEY).Get() >= RO_GANON_BOSS_KEY_STONES) {
-            ctx->PlaceItemInLocation(RC_GANONS_BOSS_KEY, RG_GANONS_CASTLE_BOSS_KEY);
-        } else {
-            AddItemToMainPool(RG_GANONS_CASTLE_BOSS_KEY);
-        }
+    if (ctx->GetOption(RSK_GANONS_BOSS_KEY).Is(RO_GANON_BOSS_KEY_VANILLA)) {
+        ctx->PlaceItemInLocation(RC_GANONS_TOWER_BOSS_KEY_CHEST, RG_GANONS_CASTLE_BOSS_KEY);
+    } else if (ctx->GetOption(RSK_GANONS_BOSS_KEY).Get() >= RO_GANON_BOSS_KEY_STONES) {
+        ctx->PlaceItemInLocation(RC_GANONS_BOSS_KEY, RG_GANONS_CASTLE_BOSS_KEY);
+    } else {
+        AddItemToMainPool(RG_GANONS_CASTLE_BOSS_KEY);
+    }
 
-        if (ctx->GetOption(RSK_GANONS_BOSS_KEY).Get() >= RO_GANON_BOSS_KEY_STONES) {
-            ctx->PlaceItemInLocation(RC_GANON_SOUL, RG_GANON_SOUL);
-         } else if (ctx->GetOption(RSK_GANONS_SOUL).IsNot(RO_GANONS_SOUL_STARTWITH)) {
-            AddItemToMainPool(RG_GANON_SOUL);
-         }
+    if (ctx->GetOption(RSK_GANONS_SOUL).Get() >= RO_GANONS_SOUL_STONES) {
+        ctx->PlaceItemInLocation(RC_GANON_SOUL, RG_GANON_SOUL);
+    } else if (ctx->GetOption(RSK_GANONS_SOUL).IsNot(RO_GANONS_SOUL_STARTWITH)) {
+        AddItemToMainPool(RG_GANON_SOUL);
     }
 
     if (ctx->GetOption(RSK_ITEM_POOL).Is(RO_ITEM_POOL_PLENTIFUL)) {
