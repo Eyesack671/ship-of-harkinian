@@ -125,8 +125,8 @@ void EnIshi_RandomizerInit(void* actorRef) {
 
     EnIshi* rockActor = static_cast<EnIshi*>(actorRef);
 
-    auto rockIdentity = OTRGlobals::Instance->gRandomizer->IdentifyRock(
-        gPlayState->sceneNum, (s16)actor->world.pos.x, (s16)actor->world.pos.z);
+    auto rockIdentity = OTRGlobals::Instance->gRandomizer->IdentifyRock(gPlayState->sceneNum, (s16)actor->world.pos.x,
+                                                                        (s16)actor->world.pos.z);
     if (rockIdentity.randomizerCheck == RC_MAX) {
         LUSLOG_WARN("ROCK ishi  %d\t:\t%d, %d", rockIdentity.randomizerCheck, actor->params & 1,
                     (s16)actor->world.pos.x, (s16)actor->world.pos.z);
@@ -149,8 +149,8 @@ void ObjBombiwa_RandomizerInit(void* actorRef) {
 
     ObjBombiwa* rockActor = static_cast<ObjBombiwa*>(actorRef);
 
-    auto rockIdentity = OTRGlobals::Instance->gRandomizer->IdentifyRock(
-        gPlayState->sceneNum, (s16)actor->world.pos.x, (s16)actor->world.pos.z);
+    auto rockIdentity = OTRGlobals::Instance->gRandomizer->IdentifyRock(gPlayState->sceneNum, (s16)actor->world.pos.x,
+                                                                        (s16)actor->world.pos.z);
     if (rockIdentity.randomizerCheck == RC_MAX) {
         LUSLOG_INFO("ROCK bombiwa\t:\t%d, %d", rockIdentity.randomizerCheck, (s16)actor->world.pos.x,
                     (s16)actor->world.pos.z);
@@ -172,8 +172,8 @@ void ObjHamishi_RandomizerInit(void* actorRef) {
 
     ObjHamishi* rockActor = static_cast<ObjHamishi*>(actorRef);
 
-    auto rockIdentity = OTRGlobals::Instance->gRandomizer->IdentifyRock(
-        gPlayState->sceneNum, (s16)actor->world.pos.x, (s16)actor->world.pos.z);
+    auto rockIdentity = OTRGlobals::Instance->gRandomizer->IdentifyRock(gPlayState->sceneNum, (s16)actor->world.pos.x,
+                                                                        (s16)actor->world.pos.z);
     if (rockIdentity.randomizerCheck == RC_MAX) {
         LUSLOG_WARN("ROCK hamishi\t:\t%d, %d", rockIdentity.randomizerCheck, (s16)actor->world.pos.x,
                     (s16)actor->world.pos.z);
@@ -232,7 +232,8 @@ void RegisterShuffleRock() {
     COND_VB_SHOULD(VB_ROCK_DROP_ITEM, shouldRegister, {
         EnIshi* rockActor = va_arg(args, EnIshi*);
         const auto rockIdentity = ObjectExtension::GetInstance().Get<RockIdentity>(rockActor);
-        if (rockIdentity != nullptr && Rock_RandomizerHoldsItem(*rockIdentity, gPlayState, rockActor->actor.params & 1)) {
+        if (rockIdentity != nullptr &&
+            Rock_RandomizerHoldsItem(*rockIdentity, gPlayState, rockActor->actor.params & 1)) {
             Rock_RandomizerSpawnCollectible(&rockActor->actor, *rockIdentity, gPlayState);
             rockIdentity->randomizerCheck = RC_MAX;
             rockIdentity->randomizerInf = RAND_INF_MAX;
