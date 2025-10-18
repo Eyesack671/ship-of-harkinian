@@ -226,12 +226,20 @@ uint8_t StonesRequiredBySettings() {
         stones = ctx->GetOption(RSK_RAINBOW_BRIDGE_DUNGEON_COUNT).Get() - 6;
     }
     if (ctx->GetOption(RSK_GANONS_BOSS_KEY).Is(RO_GANON_BOSS_KEY_STONES)) {
-        stones = std::max<uint8_t>({ stones, ctx->GetOption(RSK_GBK_STONE_COUNT).Get() });
+        stones = std::max<uint8_t>(stones, ctx->GetOption(RSK_GBK_STONE_COUNT).Get());
     } else if (ctx->GetOption(RSK_GANONS_BOSS_KEY).Is(RO_GANON_BOSS_KEY_REWARDS)) {
-        stones = std::max<uint8_t>({ stones, (uint8_t)(ctx->GetOption(RSK_GBK_REWARD_COUNT).Get() - 6) });
+        stones = std::max<uint8_t>(stones, (uint8_t)(ctx->GetOption(RSK_GBK_REWARD_COUNT).Get() - 6));
     } else if (ctx->GetOption(RSK_GANONS_BOSS_KEY).Is(RO_GANON_BOSS_KEY_DUNGEONS) &&
                ctx->GetOption(RSK_SHUFFLE_DUNGEON_REWARDS).Is(RO_DUNGEON_REWARDS_END_OF_DUNGEON)) {
-        stones = std::max<uint8_t>({ stones, (uint8_t)(ctx->GetOption(RSK_GBK_DUNGEON_COUNT).Get() - 6) });
+        stones = std::max<uint8_t>(stones, (uint8_t)(ctx->GetOption(RSK_GBK_DUNGEON_COUNT).Get() - 6));
+    }
+    if (ctx->GetOption(RSK_GANONS_SOUL).Is(RO_GANONS_SOUL_STONES)) {
+        stones = std::max<uint8_t>(stones, ctx->GetOption(RSK_GBK_STONE_COUNT).Get());
+    } else if (ctx->GetOption(RSK_GANONS_SOUL).Is(RO_GANONS_SOUL_REWARDS)) {
+        stones = std::max<uint8_t>(stones, (uint8_t)(ctx->GetOption(RSK_GBK_REWARD_COUNT).Get() - 6));
+    } else if (ctx->GetOption(RSK_GANONS_SOUL).Is(RO_GANONS_SOUL_DUNGEONS) &&
+               ctx->GetOption(RSK_SHUFFLE_DUNGEON_REWARDS).Is(RO_DUNGEON_REWARDS_END_OF_DUNGEON)) {
+        stones = std::max<uint8_t>(stones, (uint8_t)(ctx->GetOption(RSK_GBK_DUNGEON_COUNT).Get() - 6));
     }
     return stones;
 }
@@ -255,6 +263,14 @@ uint8_t MedallionsRequiredBySettings() {
                ctx->GetOption(RSK_SHUFFLE_DUNGEON_REWARDS).Is(RO_DUNGEON_REWARDS_END_OF_DUNGEON)) {
         medallions = std::max(medallions, (uint8_t)(ctx->GetOption(RSK_GBK_DUNGEON_COUNT).Get() - 3));
     }
+    if (ctx->GetOption(RSK_GANONS_SOUL).Is(RO_GANONS_SOUL_MEDALLIONS)) {
+        medallions = std::max<uint8_t>(medallions, ctx->GetOption(RSK_GBK_STONE_COUNT).Get());
+    } else if (ctx->GetOption(RSK_GANONS_SOUL).Is(RO_GANONS_SOUL_REWARDS)) {
+        medallions = std::max<uint8_t>(medallions, (uint8_t)(ctx->GetOption(RSK_GBK_REWARD_COUNT).Get() - 6));
+    } else if (ctx->GetOption(RSK_GANONS_SOUL).Is(RO_GANONS_SOUL_DUNGEONS) &&
+               ctx->GetOption(RSK_SHUFFLE_DUNGEON_REWARDS).Is(RO_DUNGEON_REWARDS_END_OF_DUNGEON)) {
+        medallions = std::max<uint8_t>(medallions, (uint8_t)(ctx->GetOption(RSK_GBK_DUNGEON_COUNT).Get() - 6));
+    }
     return medallions;
 }
 
@@ -266,6 +282,9 @@ uint8_t TokensRequiredBySettings() {
     }
     if (ctx->GetOption(RSK_GANONS_BOSS_KEY).Is(RO_GANON_BOSS_KEY_TOKENS)) {
         tokens = std::max<uint8_t>(tokens, ctx->GetOption(RSK_GBK_TOKEN_COUNT).Get());
+    }
+    if (ctx->GetOption(RSK_GANONS_SOUL).Is(RO_GANONS_SOUL_TOKENS)) {
+        tokens = std::max<uint8_t>(tokens, ctx->GetOption(RSK_GANONS_SOUL_TOKEN_COUNT).Get());
     }
     return tokens;
 }
