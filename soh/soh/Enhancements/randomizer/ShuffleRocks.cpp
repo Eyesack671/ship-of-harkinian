@@ -24,7 +24,7 @@ extern "C" void DrawItemCircle(PlayState* play, float scale, RockIdentity rockId
     int csmc = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeAndTextureMatchContents"), CSMC_DISABLED);
     int requiresStoneAgony = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeDependsStoneOfAgony"), 0);
 
-    u8 r = 200, g = 200, b = 200;
+    u8 r1 = 200, g1 = 200, b1 = 200, r2 = 100, g2 = 100, b2 = 100;
 
     if ((csmc == CSMC_BOTH || csmc == CSMC_TEXTURE) &&
         (!requiresStoneAgony || (requiresStoneAgony && CHECK_QUEST_ITEM(QUEST_STONE_OF_AGONY)))) {
@@ -37,32 +37,54 @@ extern "C" void DrawItemCircle(PlayState* play, float scale, RockIdentity rockId
                     case ITEM_HEART_PIECE:
                     case ITEM_HEART_PIECE_2:
                     case ITEM_HEART_CONTAINER:
-                        r = 160;
-                        g = 80;
-                        b = 20;
+                        r1 = 160;
+                        g1 = 80;
+                        b1 = 20;
+                        r2 = 40;
+                        g2 = 160;
+                        b2 = 160;
                         break;
                     default:
-                        r = 160;
-                        g = 140;
-                        b = 80;
+                        r1 = 160;
+                        g1 = 140;
+                        b1 = 80;
+                        r2 = 80;
+                        g2 = 70;
+                        b2 = 40;
                         break;
                 }
                 break;
             case ITEM_CATEGORY_SMALL_KEY:
-                r = 128;
-                g = 128;
-                b = 128;
+                r1 = 144;
+                g1 = 144;
+                b1 = 144;
+                r2 = 128;
+                g2 = 128;
+                b2 = 128;
+                break;
+            case ITEM_CATEGORY_BOSS_KEY:
+                r1 = 240;
+                g1 = 220;
+                b1 = 0;
+                r2 = 128;
+                g2 = 128;
+                b2 = 128;
                 break;
             case ITEM_CATEGORY_SKULLTULA_TOKEN:
-                r = 0;
-                g = 0;
-                b = 0;
+                r1 = 24;
+                g1 = 20;
+                b1 = 0;
+                r2 = 96;
+                g2 = 80;
+                b2 = 0;
                 break;
             case ITEM_CATEGORY_MAJOR:
-            case ITEM_CATEGORY_BOSS_KEY:
-                r = 240;
-                g = 220;
-                b = 0;
+                r1 = 240;
+                g1 = 220;
+                b1 = 0;
+                r2 = 240;
+                g2 = 220;
+                b2 = 0;
                 break;
             default:
                 break;
@@ -74,8 +96,8 @@ extern "C" void DrawItemCircle(PlayState* play, float scale, RockIdentity rockId
     gSPSegment(POLY_XLU_DISP++, 0x08,
                (uintptr_t)Gfx_TwoTexScroll(play->state.gfxCtx, 0, 0, 0, 16, 32, 1, 0, (play->gameplayFrames * 10) % 128,
                                            16, 32));
-    gDPSetPrimColor(POLY_XLU_DISP++, 0x80, 0x80, r, g, b, 255);
-    gDPSetEnvColor(POLY_XLU_DISP++, r, g, b, 255);
+    gDPSetPrimColor(POLY_XLU_DISP++, 0x80, 0x80, r1, g1, b1, 255);
+    gDPSetEnvColor(POLY_XLU_DISP++, r2, g2, b2, 255);
     gSPDisplayList(POLY_XLU_DISP++, (Gfx*)gHoverBootsCircleDL);
 }
 
@@ -98,7 +120,7 @@ extern "C" void EnIshi_RandomizerDraw(Actor* thisx, PlayState* play) {
         Flags_GetRandomizerInf(rockIdentity->randomizerInf) == 0) {
 
         Matrix_Translate(rockActor->actor.world.pos.x,
-                         rockActor->actor.world.pos.y + (rockActor->actor.params & 1 ? 28 : 8),
+                         rockActor->actor.world.pos.y + (rockActor->actor.params & 1 ? 32 : 8),
                          rockActor->actor.world.pos.z, MTXMODE_NEW);
         DrawItemCircle(play, (rockActor->actor.params & 1 ? 8 : 2), *rockIdentity);
     }
@@ -119,7 +141,7 @@ extern "C" void ObjBombiwa_RandomizerDraw(Actor* thisx, PlayState* play) {
 
     if (rockIdentity != nullptr && rockIdentity->randomizerCheck != RC_MAX &&
         Flags_GetRandomizerInf(rockIdentity->randomizerInf) == 0) {
-        Matrix_Translate(rockActor->actor.world.pos.x, rockActor->actor.world.pos.y + 28, rockActor->actor.world.pos.z,
+        Matrix_Translate(rockActor->actor.world.pos.x, rockActor->actor.world.pos.y + 32, rockActor->actor.world.pos.z,
                          MTXMODE_NEW);
         DrawItemCircle(play, 8, *rockIdentity);
     }
@@ -140,7 +162,7 @@ extern "C" void ObjHamishi_RandomizerDraw(Actor* thisx, PlayState* play) {
 
     if (rockIdentity != nullptr && rockIdentity->randomizerCheck != RC_MAX &&
         Flags_GetRandomizerInf(rockIdentity->randomizerInf) == 0) {
-        Matrix_Translate(rockActor->actor.world.pos.x, rockActor->actor.world.pos.y + 28, rockActor->actor.world.pos.z,
+        Matrix_Translate(rockActor->actor.world.pos.x, rockActor->actor.world.pos.y + 32, rockActor->actor.world.pos.z,
                          MTXMODE_NEW);
         DrawItemCircle(play, 8, *rockIdentity);
     }
@@ -303,9 +325,11 @@ void RegisterShuffleRock() {
 
     COND_VB_SHOULD(VB_BOULDER_BREAK_FLAG, shouldRegisterBoulder, {
         Actor* rockActor = va_arg(args, Actor*);
-        const auto rockIdentity = ObjectExtension::GetInstance().Get<RockIdentity>(rockActor);
-        if (rockIdentity != nullptr && Rock_RandomizerHoldsItem(*rockIdentity, gPlayState, true)) {
-            Flags_UnsetSwitch(gPlayState, rockActor->params & 0x3F);
+        // hook called before OnActorInit sets up object extension
+        auto rockIdentity = OTRGlobals::Instance->gRandomizer->IdentifyRock(
+            gPlayState->sceneNum, (s16)rockActor->world.pos.x, (s16)rockActor->world.pos.z);
+        if (rockIdentity.randomizerCheck != RC_UNKNOWN_CHECK &&
+            Rock_RandomizerHoldsItem(rockIdentity, gPlayState, true)) {
             *should = false;
         }
     });
