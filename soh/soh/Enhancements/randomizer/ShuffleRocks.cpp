@@ -1,4 +1,5 @@
 #include "ShuffleRocks.h"
+#include "soh/Enhancements/enhancementTypes.h"
 #include "soh_assets.h"
 #include "static_data.h"
 #include "soh/ObjectExtension/ObjectExtension.h"
@@ -9,6 +10,7 @@ extern "C" {
 #include "overlays/actors/ovl_Obj_Bombiwa/z_obj_bombiwa.h"
 #include "overlays/actors/ovl_Obj_Hamishi/z_obj_hamishi.h"
 #include "objects/gameplay_field_keep/gameplay_field_keep.h"
+#include "objects/gameplay_keep/gameplay_keep.h"
 #include "objects/object_bombiwa/object_bombiwa.h"
 extern PlayState* gPlayState;
 }
@@ -17,21 +19,74 @@ extern PlayState* gPlayState;
 
 extern void EnItem00_DrawRandomizedItem(EnItem00* enItem00, PlayState* play);
 
+extern "C" void DrawItemCircle(PlayState* play, float scale, RockIdentity rockIdentity) {
+    GraphicsContext* __gfxCtx = play->state.gfxCtx;
+    int csmc = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeAndTextureMatchContents"), CSMC_DISABLED);
+    int requiresStoneAgony = CVarGetInteger(CVAR_ENHANCEMENT("ChestSizeDependsStoneOfAgony"), 0);
+
+    u8 r = 200, g = 200, b = 200;
+
+    if ((csmc == CSMC_BOTH || csmc == CSMC_TEXTURE) &&
+        (!requiresStoneAgony || (requiresStoneAgony && CHECK_QUEST_ITEM(QUEST_STONE_OF_AGONY)))) {
+        auto itemEntry = Rando::Context::GetInstance()->GetFinalGIEntry(rockIdentity.randomizerCheck, true, GI_NONE);
+        GetItemCategory getItemCategory = itemEntry.getItemCategory;
+
+        switch (getItemCategory) {
+            case ITEM_CATEGORY_LESSER:
+                switch (itemEntry.itemId) {
+                    case ITEM_HEART_PIECE:
+                    case ITEM_HEART_PIECE_2:
+                    case ITEM_HEART_CONTAINER:
+                        r = 160;
+                        g = 80;
+                        b = 20;
+                        break;
+                    default:
+                        r = 160;
+                        g = 140;
+                        b = 80;
+                        break;
+                }
+                break;
+            case ITEM_CATEGORY_SMALL_KEY:
+                r = 128;
+                g = 128;
+                b = 128;
+                break;
+            case ITEM_CATEGORY_SKULLTULA_TOKEN:
+                r = 0;
+                g = 0;
+                b = 0;
+                break;
+            case ITEM_CATEGORY_MAJOR:
+            case ITEM_CATEGORY_BOSS_KEY:
+                r = 240;
+                g = 220;
+                b = 0;
+                break;
+            default:
+                break;
+        }
+    }
+
+    Matrix_Scale(scale, 1.0, scale, MTXMODE_APPLY);
+    gSPMatrix(POLY_XLU_DISP++, MATRIX_NEWMTX(play->state.gfxCtx), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    gSPSegment(POLY_XLU_DISP++, 0x08,
+               (uintptr_t)Gfx_TwoTexScroll(play->state.gfxCtx, 0, 0, 0, 16, 32, 1, 0, (play->gameplayFrames * 10) % 128,
+                                           16, 32));
+    gDPSetPrimColor(POLY_XLU_DISP++, 0x80, 0x80, r, g, b, 255);
+    gDPSetEnvColor(POLY_XLU_DISP++, r, g, b, 255);
+    gSPDisplayList(POLY_XLU_DISP++, (Gfx*)gHoverBootsCircleDL);
+}
+
 extern "C" void EnIshi_RandomizerDraw(Actor* thisx, PlayState* play) {
     auto rockActor = ((EnIshi*)thisx);
     const auto rockIdentity = ObjectExtension::GetInstance().Get<RockIdentity>(thisx);
 
     OPEN_DISPS(play->state.gfxCtx);
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
-    gDPSetGrayscaleColor(POLY_OPA_DISP++, 175, 255, 0, 255);
-
-    if (rockIdentity != nullptr && rockIdentity->randomizerCheck != RC_MAX &&
-        Flags_GetRandomizerInf(rockIdentity->randomizerInf) == 0) {
-        gSPGrayscale(POLY_OPA_DISP++, true);
-    }
 
     if (rockActor->actor.params & 1) {
-        Gfx_SetupDL_25Opa(play->state.gfxCtx);
         gSPMatrix(POLY_OPA_DISP++, MATRIX_NEWMTX(play->state.gfxCtx), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, 255, 255, 255, 255);
         gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gSilverRockDL);
@@ -39,7 +94,14 @@ extern "C" void EnIshi_RandomizerDraw(Actor* thisx, PlayState* play) {
         Gfx_DrawDListOpa(play, (Gfx*)gFieldKakeraDL);
     }
 
-    gSPGrayscale(POLY_OPA_DISP++, false);
+    if (rockIdentity != nullptr && rockIdentity->randomizerCheck != RC_MAX &&
+        Flags_GetRandomizerInf(rockIdentity->randomizerInf) == 0) {
+
+        Matrix_Translate(rockActor->actor.world.pos.x,
+                         rockActor->actor.world.pos.y + (rockActor->actor.params & 1 ? 28 : 8),
+                         rockActor->actor.world.pos.z, MTXMODE_NEW);
+        DrawItemCircle(play, (rockActor->actor.params & 1 ? 8 : 2), *rockIdentity);
+    }
 
     CLOSE_DISPS(play->state.gfxCtx);
 }
@@ -50,16 +112,17 @@ extern "C" void ObjBombiwa_RandomizerDraw(Actor* thisx, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx);
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
-    gDPSetGrayscaleColor(POLY_OPA_DISP++, 175, 255, 0, 255);
+
+    Gfx_DrawDListOpa(play, (Gfx*)object_bombiwa_DL_0009E0);
+    gSPMatrix(POLY_OPA_DISP++, MATRIX_NEWMTX(play->state.gfxCtx), G_MTX_MODELVIEW | G_MTX_LOAD);
+    gSPDisplayList(POLY_OPA_DISP++, (Gfx*)object_bombiwa_DL_0009E0);
 
     if (rockIdentity != nullptr && rockIdentity->randomizerCheck != RC_MAX &&
         Flags_GetRandomizerInf(rockIdentity->randomizerInf) == 0) {
-        gSPGrayscale(POLY_OPA_DISP++, true);
+        Matrix_Translate(rockActor->actor.world.pos.x, rockActor->actor.world.pos.y + 28, rockActor->actor.world.pos.z,
+                         MTXMODE_NEW);
+        DrawItemCircle(play, 8, *rockIdentity);
     }
-
-    Gfx_DrawDListOpa(play, (Gfx*)object_bombiwa_DL_0009E0);
-
-    gSPGrayscale(POLY_OPA_DISP++, false);
 
     CLOSE_DISPS(play->state.gfxCtx);
 }
@@ -70,27 +133,24 @@ extern "C" void ObjHamishi_RandomizerDraw(Actor* thisx, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx);
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
-    gDPSetGrayscaleColor(POLY_OPA_DISP++, 175, 255, 0, 255);
-
-    if (rockIdentity != nullptr && rockIdentity->randomizerCheck != RC_MAX &&
-        Flags_GetRandomizerInf(rockIdentity->randomizerInf) == 0) {
-        gSPGrayscale(POLY_OPA_DISP++, true);
-    }
-
-    Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
     gSPMatrix(POLY_OPA_DISP++, MATRIX_NEWMTX(play->state.gfxCtx), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, 255, 170, 130, 255);
     gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gSilverRockDL);
 
-    gSPGrayscale(POLY_OPA_DISP++, false);
+    if (rockIdentity != nullptr && rockIdentity->randomizerCheck != RC_MAX &&
+        Flags_GetRandomizerInf(rockIdentity->randomizerInf) == 0) {
+        Matrix_Translate(rockActor->actor.world.pos.x, rockActor->actor.world.pos.y + 28, rockActor->actor.world.pos.z,
+                         MTXMODE_NEW);
+        DrawItemCircle(play, 8, *rockIdentity);
+    }
 
     CLOSE_DISPS(play->state.gfxCtx);
 }
 
 uint8_t Rock_RandomizerHoldsItem(RockIdentity rockIdentity, PlayState* play, bool isBoulder) {
     RandomizerCheck rc = rockIdentity.randomizerCheck;
-    if (rc == RC_MAX)
+    if (rc == RC_MAX || rc == RC_UNKNOWN_CHECK)
         return false;
 
     uint8_t isDungeon = Rando::StaticData::GetLocation(rc)->IsDungeon();
@@ -102,7 +162,7 @@ uint8_t Rock_RandomizerHoldsItem(RockIdentity rockIdentity, PlayState* play, boo
            ((!isBoulder && setting) || (isBoulder && (setting == RO_SHUFFLE_BOULDERS_ALL ||
                                                       (isDungeon && setting == RO_SHUFFLE_BOULDERS_DUNGEONS) ||
                                                       (!isDungeon && setting == RO_SHUFFLE_BOULDERS_OVERWORLD)))) &&
-           !Flags_GetRandomizerInf(rockIdentity.randomizerInf) && rockIdentity.randomizerCheck != RC_UNKNOWN_CHECK;
+           !Flags_GetRandomizerInf(rockIdentity.randomizerInf);
 }
 
 void Rock_RandomizerSpawnCollectible(Actor* actor, RockIdentity rockIdentity, PlayState* play) {
