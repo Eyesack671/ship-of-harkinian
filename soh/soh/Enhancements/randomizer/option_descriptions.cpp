@@ -131,7 +131,7 @@ void Settings::CreateOptionDescriptions() {
     mOptionDescriptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL] =
         "The amount of Triforce pieces that will be placed in the world. "
         "Keep in mind seed generation can fail if more pieces are placed than there are junk items in the item pool.";
-    mOptionDescriptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED] = "The amount of Triforce pieces required to win the game.";
+    mOptionDescriptions[RSK_WINCON_TRIFORCE_PIECE_COUNT] = "The amount of Triforce pieces required to win the game.";
     mOptionDescriptions[RSK_SHUFFLE_DUNGEON_ENTRANCES] =
         "Shuffle the pool of dungeon entrances, including Bottom of the Well, Ice Cavern and Gerudo Training Ground.\n"
         "\n"
@@ -590,19 +590,15 @@ void Settings::CreateOptionDescriptions() {
         "\n"
         "Anywhere - Ganon's Boss Key Key can appear anywhere in the world.\n"
         "\n"
-        "LACS - These settings put the boss key on the Light Arrow Cutscene location, from Zelda in Temple of Time as "
-        "adult, with differing requirements:\n"
-        "- Vanilla: Obtain the Shadow Medallion and Spirit Medallion\n"
+        "Trigger - These settings put the boss key on a trigger, "
+        "granting key once requirements met:\n"
         "- Stones: Obtain the specified amount of Spiritual Stones.\n"
         "- Medallions: Obtain the specified amount of medallions.\n"
         "- Dungeon rewards: Obtain the specified total sum of Spiritual Stones or medallions.\n"
         "- Dungeons: Complete the specified amount of dungeons. Dungeons are considered complete after stepping in to "
         "the blue warp after the boss.\n"
-        "- Tokens: Obtain the specified amount of Skulltula tokens.\n"
-        "\n"
-        "100 GS Reward - Ganon's Boss Key will be awarded by the cursed rich man after you collect 100 Gold Skulltula "
-        "Tokens.";
-    mOptionDescriptions[RSK_LACS_OPTIONS] =
+        "- Tokens: Obtain the specified amount of Skulltula tokens.";
+    mOptionDescriptions[RSK_GBK_OPTIONS] =
         "Standard Rewards - Greg does not change logic, Greg does not help obtain GBK, max "
         "number of rewards on slider does not change.\n"
         "\n"
@@ -611,6 +607,16 @@ void Settings::CreateOptionDescriptions() {
         "account for Greg. \n"
         "\n"
         "Greg as Wildcard - Greg does not change logic, Greg helps obtain GBK, max number of "
+        "rewards on slider does not change.";
+    mOptionDescriptions[RSK_GANONS_SOUL_OPTIONS] =
+        "Standard Rewards - Greg does not change logic, Greg does not help obtain Ganon's Soul, max "
+        "number of rewards on slider does not change.\n"
+        "\n"
+        "Greg as Reward - Greg does change logic (can be part of expected path for obtaining "
+        "Ganon's Soul), Greg helps obtain Ganon's Soul, max number of rewards on slider increases by 1 to "
+        "account for Greg. \n"
+        "\n"
+        "Greg as Wildcard - Greg does not change logic, Greg helps obtain Ganon's Soul, max number of "
         "rewards on slider does not change.";
     mOptionDescriptions[RSK_BIG_POE_COUNT] = "The Poe collector will give a reward for turning in this many Big Poes.";
     mOptionDescriptions[RSK_SKIP_CHILD_STEALTH] =

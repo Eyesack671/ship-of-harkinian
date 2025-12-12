@@ -123,17 +123,13 @@ void Settings::CreateOptions() {
     OPT_U8(RSK_JABU_OPEN, "Jabu-Jabu", {"Closed", "Open"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("JabuJabu"), mOptionDescriptions[RSK_JABU_OPEN]);
     OPT_BOOL(RSK_LOCK_OVERWORLD_DOORS, "Lock Overworld Doors", CVAR_RANDOMIZER_SETTING("LockOverworldDoors"), mOptionDescriptions[RSK_LOCK_OVERWORLD_DOORS]);
     OPT_U8(RSK_GERUDO_FORTRESS, "Fortress Carpenters", {"Normal", "Fast", "Free"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("FortressCarpenters"), mOptionDescriptions[RSK_GERUDO_FORTRESS]);
-    OPT_U8(RSK_RAINBOW_BRIDGE, "Rainbow Bridge", {"Vanilla", "Always open", "Stones", "Medallions", "Dungeon rewards", "Dungeons", "Tokens", "Greg"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("RainbowBridge"), mOptionDescriptions[RSK_RAINBOW_BRIDGE], WidgetType::Combobox, RO_BRIDGE_VANILLA, false, IMFLAG_NONE);
+    OPT_U8(RSK_RAINBOW_BRIDGE, "Rainbow Bridge", {"Vanilla", "Always open", "Stones", "Medallions", "Dungeon rewards", "Dungeons", "Tokens", "Triforce Pieces", "Greg"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("RainbowBridge"), mOptionDescriptions[RSK_RAINBOW_BRIDGE], WidgetType::Combobox, RO_BRIDGE_VANILLA, false, IMFLAG_NONE);
     OPT_U8(RSK_RAINBOW_BRIDGE_STONE_COUNT, "Bridge Stone Count", {NumOpts(0, 4)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("StoneCount"), "", WidgetType::Slider, 3, true);
     OPT_U8(RSK_RAINBOW_BRIDGE_MEDALLION_COUNT, "Bridge Medallion Count", {NumOpts(0, 7)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("MedallionCount"), "", WidgetType::Slider, 6, true);
     OPT_U8(RSK_RAINBOW_BRIDGE_REWARD_COUNT, "Bridge Reward Count", {NumOpts(0, 10)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("RewardCount"), "", WidgetType::Slider, 9, true);
     OPT_U8(RSK_RAINBOW_BRIDGE_DUNGEON_COUNT, "Bridge Dungeon Count", {NumOpts(0, 9)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("DungeonCount"), "", WidgetType::Slider, 8, true);
     OPT_U8(RSK_RAINBOW_BRIDGE_TOKEN_COUNT, "Bridge Token Count", {NumOpts(0, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("TokenCount"), "", WidgetType::Slider, 100, true);
-    OPT_U8(RSK_RAINBOW_BRIDGE_STONE_COUNT, "Bridge Stone Count", {NumOpts(0, 4)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("StoneCount"), "", WidgetType::Slider, 3, true);
-    OPT_U8(RSK_RAINBOW_BRIDGE_MEDALLION_COUNT, "Bridge Medallion Count", {NumOpts(0, 7)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("MedallionCount"), "", WidgetType::Slider, 6, true);
-    OPT_U8(RSK_RAINBOW_BRIDGE_REWARD_COUNT, "Bridge Reward Count", {NumOpts(0, 10)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("RewardCount"), "", WidgetType::Slider, 9, true);
-    OPT_U8(RSK_RAINBOW_BRIDGE_DUNGEON_COUNT, "Bridge Dungeon Count", {NumOpts(0, 9)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("DungeonCount"), "", WidgetType::Slider, 8, true);
-    OPT_U8(RSK_RAINBOW_BRIDGE_TOKEN_COUNT, "Bridge Token Count", {NumOpts(0, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("TokenCount"), "", WidgetType::Slider, 100, true);
+    OPT_U8(RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT, "Bridge Triforce Piece Count", {NumOpts(0, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("TriforcePieceCount"), "", WidgetType::Slider, 100, true);
     OPT_U8(RSK_BRIDGE_OPTIONS, "Bridge Reward Options", {"Standard Rewards", "Greg as Reward", "Greg as Wildcard"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("BridgeRewardOptions"), mOptionDescriptions[RSK_BRIDGE_OPTIONS], WidgetType::Combobox, RO_BRIDGE_STANDARD_REWARD, false, IMFLAG_NONE);
     OPT_U8(RSK_GANONS_TRIALS, "Ganon's Trials", {"Skip", "Set Number", "Random Number"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GanonTrial"), mOptionDescriptions[RSK_GANONS_TRIALS], WidgetType::Combobox, RO_GANONS_TRIALS_SET_NUMBER);
     OPT_U8(RSK_TRIAL_COUNT, "Ganon's Trials Count", {NumOpts(0, 6)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GanonTrialCount"), mOptionDescriptions[RSK_TRIAL_COUNT], WidgetType::Slider, 6, true);
@@ -162,7 +158,6 @@ void Settings::CreateOptions() {
     // TODO: AmmoDrops and/or HeartDropRefill, combine with/separate Ammo Drops from Bombchu Drops?
     OPT_BOOL(RSK_TRIFORCE_HUNT, "Triforce Hunt", CVAR_RANDOMIZER_SETTING("TriforceHunt"), mOptionDescriptions[RSK_TRIFORCE_HUNT], IMFLAG_NONE);
     OPT_U8(RSK_TRIFORCE_HUNT_PIECES_TOTAL, "Triforce Hunt Total Pieces", {NumOpts(1, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("TriforceHuntTotalPieces"), mOptionDescriptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL], WidgetType::Slider, 29, false, IMFLAG_NONE);
-    OPT_U8(RSK_TRIFORCE_HUNT_PIECES_REQUIRED, "Triforce Hunt Required Pieces", {NumOpts(1, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("TriforceHuntRequiredPieces"), mOptionDescriptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED], WidgetType::Slider, 19);
     OPT_U8(RSK_MQ_DUNGEON_RANDOM, "MQ Dungeon Setting", {"None", "Set Number", "Random", "Selection Only"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("MQDungeons"), mOptionDescriptions[RSK_MQ_DUNGEON_RANDOM], WidgetType::Combobox, RO_MQ_DUNGEONS_NONE, true, IMFLAG_NONE);
     OPT_U8(RSK_MQ_DUNGEON_COUNT, "MQ Dungeon Count", {NumOpts(0, 12)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("MQDungeonCount"), "", WidgetType::Slider, 12, true, IMFLAG_NONE);
     OPT_BOOL(RSK_MQ_DUNGEON_SET, "Set Dungeon Quests", {"Off", "On"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("MQDungeonsSelection"), mOptionDescriptions[RSK_MQ_DUNGEON_SET], WidgetType::Checkbox, false, false, IMFLAG_NONE);
@@ -251,13 +246,30 @@ void Settings::CreateOptions() {
     OPT_U8(RSK_KEYSANITY, "Small Key Shuffle", {"Start With", "Vanilla", "Own Dungeon", "Any Dungeon", "Overworld", "Anywhere"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("Keysanity"), mOptionDescriptions[RSK_KEYSANITY], WidgetType::Combobox, RO_DUNGEON_ITEM_LOC_OWN_DUNGEON);
     OPT_U8(RSK_GERUDO_KEYS, "Gerudo Fortress Keys", {"Vanilla", "Any Dungeon", "Overworld", "Anywhere"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GerudoKeys"), mOptionDescriptions[RSK_GERUDO_KEYS], WidgetType::Combobox, RO_GERUDO_KEYS_VANILLA);
     OPT_U8(RSK_BOSS_KEYSANITY, "Boss Key Shuffle", {"Start With", "Vanilla", "Own Dungeon", "Any Dungeon", "Overworld", "Anywhere"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("BossKeysanity"), mOptionDescriptions[RSK_BOSS_KEYSANITY], WidgetType::Combobox, RO_DUNGEON_ITEM_LOC_OWN_DUNGEON);
-    OPT_U8(RSK_GANONS_BOSS_KEY, "Ganon's Boss Key", {"Vanilla", "Own Dungeon", "Start With", "Any Dungeon", "Overworld", "Anywhere", "LACS-Vanilla", "LACS-Stones", "LACS-Medallions", "LACS-Rewards", "LACS-Dungeons", "LACS-Tokens", "100 GS Reward"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), mOptionDescriptions[RSK_GANONS_BOSS_KEY], WidgetType::Combobox, RO_GANON_BOSS_KEY_VANILLA);
-    OPT_U8(RSK_LACS_STONE_COUNT, "GCBK Stone Count", {NumOpts(0, 4)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("LacsStoneCount"), "", WidgetType::Slider, 3, true);
-    OPT_U8(RSK_LACS_MEDALLION_COUNT, "GCBK Medallion Count", {NumOpts(0, 7)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("LacsMedallionCount"), "", WidgetType::Slider, 6, true);
-    OPT_U8(RSK_LACS_REWARD_COUNT, "GCBK Reward Count", {NumOpts(0, 10)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("LacsRewardCount"), "", WidgetType::Slider, 9, true);
-    OPT_U8(RSK_LACS_DUNGEON_COUNT, "GCBK Dungeon Count", {NumOpts(0, 9)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("LacsDungeonCount"), "", WidgetType::Slider, 8, true);
-    OPT_U8(RSK_LACS_TOKEN_COUNT, "GCBK Token Count", {NumOpts(0, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("LacsTokenCount"), "", WidgetType::Slider, 100, true);
-    OPT_U8(RSK_LACS_OPTIONS, "GCBK LACS Reward Options", {"Standard Reward", "Greg as Reward", "Greg as Wildcard"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("LacsRewardOptions"), mOptionDescriptions[RSK_LACS_OPTIONS], WidgetType::Combobox, RO_LACS_STANDARD_REWARD);
+    OPT_U8(RSK_GANONS_BOSS_KEY, "Ganon's Boss Key", {"Vanilla", "Own Dungeon", "Start With", "Any Dungeon", "Overworld", "Anywhere", "Trigger-Stones", "Trigger-Medallions", "Trigger-Rewards", "Trigger-Dungeons", "Trigger-Tokens", "Trigger-Triforce Pieces"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), mOptionDescriptions[RSK_GANONS_BOSS_KEY], WidgetType::Combobox, RO_GANON_BOSS_KEY_VANILLA);
+    OPT_U8(RSK_GBK_STONE_COUNT, "GBK Stone Count", {NumOpts(0, 4)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkStoneCount"), "", WidgetType::Slider, 3, true);
+    OPT_U8(RSK_GBK_MEDALLION_COUNT, "GBK Medallion Count", {NumOpts(0, 7)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkMedallionCount"), "", WidgetType::Slider, 6, true);
+    OPT_U8(RSK_GBK_REWARD_COUNT, "GBK Reward Count", {NumOpts(0, 10)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkRewardCount"), "", WidgetType::Slider, 9, true);
+    OPT_U8(RSK_GBK_DUNGEON_COUNT, "GBK Dungeon Count", {NumOpts(0, 9)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkDungeonCount"), "", WidgetType::Slider, 8, true);
+    OPT_U8(RSK_GBK_TOKEN_COUNT, "GBK Token Count", {NumOpts(0, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkTokenCount"), "", WidgetType::Slider, 100, true);
+    OPT_U8(RSK_GBK_TRIFORCE_PIECE_COUNT, "GBK Triforce Piece Count", {NumOpts(0, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkTriforcePieceCount"), "", WidgetType::Slider, 100, true);
+    OPT_U8(RSK_GBK_OPTIONS, "GBK Reward Options", {"Standard Reward", "Greg as Reward", "Greg as Wildcard"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GbkRewardOptions"), mOptionDescriptions[RSK_GBK_OPTIONS], WidgetType::Combobox, RO_CHECK_TRIGGER_STANDARD_REWARD);
+    OPT_U8(RSK_GANONS_SOUL, "Ganon's Soul", {"Start With", "Any Dungeon", "Overworld", "Anywhere", "Trigger-Stones", "Trigger-Medallions", "Trigger-Rewards", "Trigger-Dungeons", "Trigger-Tokens", "Trigger-Triforce Pieces"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("ShuffleGanonsSoul"), mOptionDescriptions[RSK_GANONS_SOUL], WidgetType::Combobox, RO_GANON_BOSS_KEY_VANILLA);
+    OPT_U8(RSK_GANONS_SOUL_STONE_COUNT, "Ganon's Soul Stone Count", {NumOpts(0, 4)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GanonsSoulStoneCount"), "", WidgetType::Slider, 3, true);
+    OPT_U8(RSK_GANONS_SOUL_MEDALLION_COUNT, "Ganon's Soul Medallion Count", {NumOpts(0, 7)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GanonsSoulMedallionCount"), "", WidgetType::Slider, 6, true);
+    OPT_U8(RSK_GANONS_SOUL_REWARD_COUNT, "Ganon's Soul Reward Count", {NumOpts(0, 10)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GanonsSoulRewardCount"), "", WidgetType::Slider, 9, true);
+    OPT_U8(RSK_GANONS_SOUL_DUNGEON_COUNT, "Ganon's Soul Dungeon Count", {NumOpts(0, 9)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GanonsSoulDungeonCount"), "", WidgetType::Slider, 8, true);
+    OPT_U8(RSK_GANONS_SOUL_TOKEN_COUNT, "Ganon's Soul Token Count", {NumOpts(0, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GanonsSoulTokenCount"), "", WidgetType::Slider, 100, true);
+    OPT_U8(RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT, "Ganon's Soul Triforce Piece Count", {NumOpts(0, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GanonsSoulTriforcePieceCount"), "", WidgetType::Slider, 100, true);
+    OPT_U8(RSK_GANONS_SOUL_OPTIONS, "Ganon's Soul Reward Options", {"Standard Reward", "Greg as Reward", "Greg as Wildcard"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("GanonsSoulRewardOptions"), mOptionDescriptions[RSK_GANONS_SOUL_OPTIONS], WidgetType::Combobox, RO_CHECK_TRIGGER_STANDARD_REWARD);
+    OPT_U8(RSK_WINCON, "Win Condition", {"Defeat Ganon", "Anywhere", "Trigger-Stones", "Trigger-Medallions", "Trigger-Rewards", "Trigger-Dungeons", "Trigger-Tokens", "Trigger-Triforce Pieces"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("ShuffleWincon"), mOptionDescriptions[RSK_WINCON], WidgetType::Combobox, RO_WINCON_DEFEAT_GANON);
+    OPT_U8(RSK_WINCON_STONE_COUNT, "Win Condition Stone Count", {NumOpts(0, 4)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("WinconStoneCount"), "", WidgetType::Slider, 3, true);
+    OPT_U8(RSK_WINCON_MEDALLION_COUNT, "Win Condition Medallion Count", {NumOpts(0, 7)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("WinconMedallionCount"), "", WidgetType::Slider, 6, true);
+    OPT_U8(RSK_WINCON_REWARD_COUNT, "Win Condition Reward Count", {NumOpts(0, 10)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("WinconRewardCount"), "", WidgetType::Slider, 9, true);
+    OPT_U8(RSK_WINCON_DUNGEON_COUNT, "Win Condition Dungeon Count", {NumOpts(0, 9)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("WinconDungeonCount"), "", WidgetType::Slider, 8, true);
+    OPT_U8(RSK_WINCON_TOKEN_COUNT, "Win Condition Token Count", {NumOpts(0, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("WinconTokenCount"), "", WidgetType::Slider, 100, true);
+    OPT_U8(RSK_WINCON_TRIFORCE_PIECE_COUNT, "Win Condition Triforce Piece Count", {NumOpts(0, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("WinconTriforcePieceCount"), "", WidgetType::Slider, 100, true);
+    OPT_U8(RSK_WINCON_OPTIONS, "Win Condition Reward Options", {"Standard Reward", "Greg as Reward", "Greg as Wildcard"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("WinconRewardOptions"), mOptionDescriptions[RSK_WINCON_OPTIONS], WidgetType::Combobox, RO_CHECK_TRIGGER_STANDARD_REWARD);
     OPT_U8(RSK_KEYRINGS, "Key Rings", {"Off", "Random", "Count", "Selection"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("ShuffleKeyRings"), mOptionDescriptions[RSK_KEYRINGS], WidgetType::Combobox, RO_KEYRINGS_OFF);
     OPT_U8(RSK_KEYRINGS_RANDOM_COUNT, "Keyring Dungeon Count", {NumOpts(0, 9)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("ShuffleKeyRingsRandomCount"), "", WidgetType::Slider, 8);
     OPT_U8(RSK_KEYRINGS_GERUDO_FORTRESS, "Gerudo Fortress Keyring", {"No", "Random", "Yes"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("ShuffleKeyRingsGerudoFortress"), "", WidgetType::Combobox, 0);
@@ -1207,35 +1219,37 @@ void Settings::CreateOptions() {
                                                                  },
                                                                  WidgetContainerType::COLUMN);
     mOptionGroups[RSG_WORLD_IMGUI] = OptionGroup::SubGroup("World Settings",
-                                                           { &mOptions[RSK_STARTING_AGE],
-                                                             &mOptions[RSK_GERUDO_FORTRESS],
-                                                             &mOptions[RSK_RAINBOW_BRIDGE],
-                                                             &mOptions[RSK_BRIDGE_OPTIONS],
-                                                             &mOptions[RSK_RAINBOW_BRIDGE_STONE_COUNT],
-                                                             &mOptions[RSK_RAINBOW_BRIDGE_MEDALLION_COUNT],
-                                                             &mOptions[RSK_RAINBOW_BRIDGE_REWARD_COUNT],
-                                                             &mOptions[RSK_RAINBOW_BRIDGE_DUNGEON_COUNT],
-                                                             &mOptions[RSK_RAINBOW_BRIDGE_TOKEN_COUNT],
-                                                             &mOptions[RSK_GANONS_TRIALS],
-                                                             &mOptions[RSK_TRIAL_COUNT],
-                                                             &mOptions[RSK_MQ_DUNGEON_RANDOM],
-                                                             &mOptions[RSK_MQ_DUNGEON_COUNT],
-                                                             &mOptions[RSK_MQ_DUNGEON_SET],
-                                                             &mOptions[RSK_MQ_DEKU_TREE],
-                                                             &mOptions[RSK_MQ_DODONGOS_CAVERN],
-                                                             &mOptions[RSK_MQ_JABU_JABU],
-                                                             &mOptions[RSK_MQ_FOREST_TEMPLE],
-                                                             &mOptions[RSK_MQ_FIRE_TEMPLE],
-                                                             &mOptions[RSK_MQ_WATER_TEMPLE],
-                                                             &mOptions[RSK_MQ_SPIRIT_TEMPLE],
-                                                             &mOptions[RSK_MQ_SHADOW_TEMPLE],
-                                                             &mOptions[RSK_MQ_BOTTOM_OF_THE_WELL],
-                                                             &mOptions[RSK_MQ_ICE_CAVERN],
-                                                             &mOptions[RSK_MQ_GTG],
-                                                             &mOptions[RSK_MQ_GANONS_CASTLE],
-                                                             &mOptions[RSK_TRIFORCE_HUNT],
-                                                             &mOptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL],
-                                                             &mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED] },
+                                                           {
+                                                               &mOptions[RSK_STARTING_AGE],
+                                                               &mOptions[RSK_GERUDO_FORTRESS],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE],
+                                                               &mOptions[RSK_BRIDGE_OPTIONS],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_STONE_COUNT],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_MEDALLION_COUNT],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_REWARD_COUNT],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_DUNGEON_COUNT],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_TOKEN_COUNT],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT],
+                                                               &mOptions[RSK_GANONS_TRIALS],
+                                                               &mOptions[RSK_TRIAL_COUNT],
+                                                               &mOptions[RSK_MQ_DUNGEON_RANDOM],
+                                                               &mOptions[RSK_MQ_DUNGEON_COUNT],
+                                                               &mOptions[RSK_MQ_DUNGEON_SET],
+                                                               &mOptions[RSK_MQ_DEKU_TREE],
+                                                               &mOptions[RSK_MQ_DODONGOS_CAVERN],
+                                                               &mOptions[RSK_MQ_JABU_JABU],
+                                                               &mOptions[RSK_MQ_FOREST_TEMPLE],
+                                                               &mOptions[RSK_MQ_FIRE_TEMPLE],
+                                                               &mOptions[RSK_MQ_WATER_TEMPLE],
+                                                               &mOptions[RSK_MQ_SPIRIT_TEMPLE],
+                                                               &mOptions[RSK_MQ_SHADOW_TEMPLE],
+                                                               &mOptions[RSK_MQ_BOTTOM_OF_THE_WELL],
+                                                               &mOptions[RSK_MQ_ICE_CAVERN],
+                                                               &mOptions[RSK_MQ_GTG],
+                                                               &mOptions[RSK_MQ_GANONS_CASTLE],
+                                                               &mOptions[RSK_TRIFORCE_HUNT],
+                                                               &mOptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL],
+                                                           },
                                                            WidgetContainerType::COLUMN);
     mOptionGroups[RSG_SHUFFLE_ENTRANCES_IMGUI] = OptionGroup::SubGroup(
         "Shuffle Entrances",
@@ -1340,12 +1354,29 @@ void Settings::CreateOptions() {
                                   &mOptions[RSK_GERUDO_KEYS],
                                   &mOptions[RSK_BOSS_KEYSANITY],
                                   &mOptions[RSK_GANONS_BOSS_KEY],
-                                  &mOptions[RSK_LACS_STONE_COUNT],
-                                  &mOptions[RSK_LACS_MEDALLION_COUNT],
-                                  &mOptions[RSK_LACS_DUNGEON_COUNT],
-                                  &mOptions[RSK_LACS_REWARD_COUNT],
-                                  &mOptions[RSK_LACS_TOKEN_COUNT],
-                                  &mOptions[RSK_LACS_OPTIONS],
+                                  &mOptions[RSK_GBK_STONE_COUNT],
+                                  &mOptions[RSK_GBK_MEDALLION_COUNT],
+                                  &mOptions[RSK_GBK_DUNGEON_COUNT],
+                                  &mOptions[RSK_GBK_REWARD_COUNT],
+                                  &mOptions[RSK_GBK_TOKEN_COUNT],
+                                  &mOptions[RSK_GBK_TRIFORCE_PIECE_COUNT],
+                                  &mOptions[RSK_GBK_OPTIONS],
+                                  &mOptions[RSK_GANONS_SOUL],
+                                  &mOptions[RSK_GANONS_SOUL_STONE_COUNT],
+                                  &mOptions[RSK_GANONS_SOUL_MEDALLION_COUNT],
+                                  &mOptions[RSK_GANONS_SOUL_DUNGEON_COUNT],
+                                  &mOptions[RSK_GANONS_SOUL_REWARD_COUNT],
+                                  &mOptions[RSK_GANONS_SOUL_TOKEN_COUNT],
+                                  &mOptions[RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT],
+                                  &mOptions[RSK_GANONS_SOUL_OPTIONS],
+                                  &mOptions[RSK_WINCON],
+                                  &mOptions[RSK_WINCON_STONE_COUNT],
+                                  &mOptions[RSK_WINCON_MEDALLION_COUNT],
+                                  &mOptions[RSK_WINCON_DUNGEON_COUNT],
+                                  &mOptions[RSK_WINCON_REWARD_COUNT],
+                                  &mOptions[RSK_WINCON_TOKEN_COUNT],
+                                  &mOptions[RSK_WINCON_TRIFORCE_PIECE_COUNT],
+                                  &mOptions[RSK_WINCON_OPTIONS],
                                   &mOptions[RSK_KEYRINGS],
                                   &mOptions[RSK_KEYRINGS_RANDOM_COUNT],
                                   &mOptions[RSK_KEYRINGS_GERUDO_FORTRESS],
@@ -1489,6 +1520,7 @@ void Settings::CreateOptions() {
                                                                &mOptions[RSK_RAINBOW_BRIDGE_REWARD_COUNT],
                                                                &mOptions[RSK_RAINBOW_BRIDGE_DUNGEON_COUNT],
                                                                &mOptions[RSK_RAINBOW_BRIDGE_TOKEN_COUNT],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT],
                                                                &mOptions[RSK_BRIDGE_OPTIONS],
                                                                &mOptions[RSK_GANONS_TRIALS],
                                                                &mOptions[RSK_TRIAL_COUNT],
@@ -1517,7 +1549,6 @@ void Settings::CreateOptions() {
                                                                  &mOptions[RSK_ENABLE_BOMBCHU_DROPS],
                                                                  &mOptions[RSK_TRIFORCE_HUNT],
                                                                  &mOptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL],
-                                                                 &mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED],
                                                                  &mOptions[RSK_MQ_DUNGEON_RANDOM],
                                                                  &mOptions[RSK_MQ_DUNGEON_COUNT],
                                                                  &mOptions[RSK_MQ_DUNGEON_SET],
@@ -1603,12 +1634,29 @@ void Settings::CreateOptions() {
                                                  &mOptions[RSK_GERUDO_KEYS],
                                                  &mOptions[RSK_BOSS_KEYSANITY],
                                                  &mOptions[RSK_GANONS_BOSS_KEY],
-                                                 &mOptions[RSK_LACS_STONE_COUNT],
-                                                 &mOptions[RSK_LACS_MEDALLION_COUNT],
-                                                 &mOptions[RSK_LACS_DUNGEON_COUNT],
-                                                 &mOptions[RSK_LACS_REWARD_COUNT],
-                                                 &mOptions[RSK_LACS_TOKEN_COUNT],
-                                                 &mOptions[RSK_LACS_OPTIONS],
+                                                 &mOptions[RSK_GBK_STONE_COUNT],
+                                                 &mOptions[RSK_GBK_MEDALLION_COUNT],
+                                                 &mOptions[RSK_GBK_DUNGEON_COUNT],
+                                                 &mOptions[RSK_GBK_REWARD_COUNT],
+                                                 &mOptions[RSK_GBK_TOKEN_COUNT],
+                                                 &mOptions[RSK_GBK_TRIFORCE_PIECE_COUNT],
+                                                 &mOptions[RSK_GBK_OPTIONS],
+                                                 &mOptions[RSK_GANONS_SOUL],
+                                                 &mOptions[RSK_GANONS_SOUL_STONE_COUNT],
+                                                 &mOptions[RSK_GANONS_SOUL_MEDALLION_COUNT],
+                                                 &mOptions[RSK_GANONS_SOUL_DUNGEON_COUNT],
+                                                 &mOptions[RSK_GANONS_SOUL_REWARD_COUNT],
+                                                 &mOptions[RSK_GANONS_SOUL_TOKEN_COUNT],
+                                                 &mOptions[RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT],
+                                                 &mOptions[RSK_GANONS_SOUL_OPTIONS],
+                                                 &mOptions[RSK_WINCON],
+                                                 &mOptions[RSK_WINCON_STONE_COUNT],
+                                                 &mOptions[RSK_WINCON_MEDALLION_COUNT],
+                                                 &mOptions[RSK_WINCON_DUNGEON_COUNT],
+                                                 &mOptions[RSK_WINCON_REWARD_COUNT],
+                                                 &mOptions[RSK_WINCON_TOKEN_COUNT],
+                                                 &mOptions[RSK_WINCON_TRIFORCE_PIECE_COUNT],
+                                                 &mOptions[RSK_WINCON_OPTIONS],
                                                  &mOptions[RSK_KEYRINGS],
                                                  &mOptions[RSK_KEYRINGS_RANDOM_COUNT],
                                                  &mOptions[RSK_KEYRINGS_GERUDO_FORTRESS],
@@ -1865,6 +1913,7 @@ void Settings::UpdateOptionProperties() {
     mOptions[RSK_RAINBOW_BRIDGE_REWARD_COUNT].Hide();
     mOptions[RSK_RAINBOW_BRIDGE_DUNGEON_COUNT].Hide();
     mOptions[RSK_RAINBOW_BRIDGE_TOKEN_COUNT].Hide();
+    mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT].Hide();
     mOptionGroups[RSG_AREA_ACCESS_IMGUI].Enable();
     // Starting Age - Disabled when Forest is set to Closed or under very specific conditions
     if (CVarGetInteger(CVAR_RANDOMIZER_SETTING("DoorOfTime"), RO_DOOROFTIME_CLOSED) == RO_DOOROFTIME_CLOSED &&
@@ -1882,6 +1931,7 @@ void Settings::UpdateOptionProperties() {
     mOptions[RSK_RAINBOW_BRIDGE_REWARD_COUNT].Enable();
     mOptions[RSK_RAINBOW_BRIDGE_DUNGEON_COUNT].Enable();
     mOptions[RSK_RAINBOW_BRIDGE_TOKEN_COUNT].Enable();
+    mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT].Enable();
     const uint8_t bridgeOpt = CVarGetInteger(CVAR_RANDOMIZER_SETTING("BridgeRewardOptions"), RO_BRIDGE_STANDARD_REWARD);
     switch (CVarGetInteger(CVAR_RANDOMIZER_SETTING("RainbowBridge"), RO_BRIDGE_VANILLA)) {
         case RO_BRIDGE_STONES:
@@ -1950,6 +2000,12 @@ void Settings::UpdateOptionProperties() {
             mOptions[RSK_BRIDGE_OPTIONS].Hide();
             mOptions[RSK_RAINBOW_BRIDGE_TOKEN_COUNT].Unhide();
             break;
+        case RO_BRIDGE_TRIFORCE_PIECES:
+            // Show triforce piece count slider (not bridge options)
+            mOptions[RSK_RAINBOW_BRIDGE].RemoveFlag(IMFLAG_SEPARATOR_BOTTOM);
+            mOptions[RSK_BRIDGE_OPTIONS].Hide();
+            mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT].Unhide();
+            break;
         default:
             break;
     }
@@ -1966,21 +2022,31 @@ void Settings::UpdateOptionProperties() {
     }
     mOptions[RSK_TRIFORCE_HUNT].Enable();
     mOptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL].Enable();
-    mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED].Enable();
     // Remove the pieces required/total sliders and add a separator after Tirforce Hunt if Triforce Hunt is off
     if (CVarGetInteger(CVAR_RANDOMIZER_SETTING("TriforceHunt"), RO_GENERIC_OFF) == RO_GENERIC_OFF) {
-        mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED].Hide();
         mOptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL].Hide();
+        mOptions[RSK_WINCON_TRIFORCE_PIECE_COUNT].Hide();
+        mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT].Hide();
+        mOptions[RSK_GBK_TRIFORCE_PIECE_COUNT].Hide();
+        mOptions[RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT].Hide();
         mOptions[RSK_TRIFORCE_HUNT].AddFlag(IMFLAG_SEPARATOR_BOTTOM);
     } else {
-        mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED].Unhide();
         mOptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL].Unhide();
         mOptions[RSK_TRIFORCE_HUNT].RemoveFlag(IMFLAG_SEPARATOR_BOTTOM);
     }
     // Update triforce pieces required to be capped at the current value for pieces total.
-    const uint8_t triforceTotal = CVarGetInteger(CVAR_RANDOMIZER_SETTING("TriforceHuntTotalPieces"), 30);
-    if (mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED].GetOptionCount() != triforceTotal + 1) {
-        mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED].ChangeOptions(NumOpts(1, triforceTotal + 1));
+    const uint8_t triforceTotal = CVarGetInteger(CVAR_RANDOMIZER_SETTING("TriforceHuntTotalPieces"), 29) + 1;
+    if (mOptions[RSK_WINCON_TRIFORCE_PIECE_COUNT].GetOptionCount() != triforceTotal) {
+        mOptions[RSK_WINCON_TRIFORCE_PIECE_COUNT].ChangeOptions(NumOpts(0, triforceTotal));
+    }
+    if (mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT].GetOptionCount() != triforceTotal) {
+        mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT].ChangeOptions(NumOpts(0, triforceTotal));
+    }
+    if (mOptions[RSK_GBK_TRIFORCE_PIECE_COUNT].GetOptionCount() != triforceTotal) {
+        mOptions[RSK_GBK_TRIFORCE_PIECE_COUNT].ChangeOptions(NumOpts(0, triforceTotal));
+    }
+    if (mOptions[RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT].GetOptionCount() != triforceTotal) {
+        mOptions[RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT].ChangeOptions(NumOpts(0, triforceTotal));
     }
     mOptionGroups[RSG_ITEMS_IMGUI_TABLE].Enable();
     mOptionGroups[RSG_GAMEPLAY_IMGUI_TABLE].Enable();
@@ -2380,14 +2446,6 @@ void Settings::UpdateOptionProperties() {
     } else {
         mOptions[RSK_FISHING_POLE_HINT].Disable("This option is disabled since the fishing pole is not shuffled.");
     }
-    // Shuffle 100 GS Reward - Force-Enabled if Ganon's Boss Key is on the 100 GS Reward
-    if (CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA) ==
-        RO_GANON_BOSS_KEY_KAK_TOKENS) {
-        mOptions[RSK_SHUFFLE_100_GS_REWARD].Disable(
-            "This option is force-enabled because \"Ganon's Boss Key\" is set to \"100 GS Reward\".");
-    } else {
-        mOptions[RSK_SHUFFLE_100_GS_REWARD].Enable();
-    }
     // Default state for Keyrings GUI
     mOptions[RSK_KEYRINGS].AddFlag(IMFLAG_SEPARATOR_BOTTOM);
     mOptions[RSK_KEYRINGS_RANDOM_COUNT].Hide();
@@ -2440,79 +2498,226 @@ void Settings::UpdateOptionProperties() {
     } else {
         mOptions[RSK_KEYRINGS_GERUDO_FORTRESS].Enable();
     }
-    if (CVarGetInteger(CVAR_RANDOMIZER_SETTING("TriforceHunt"), RO_GENERIC_OFF)) {
-        mOptions[RSK_GANONS_BOSS_KEY].Disable(
-            "This option is disabled because Triforce Hunt is enabled."
-            "Ganon's Boss key\nwill instead be given to you after Triforce Hunt completion.");
-    } else {
-        mOptions[RSK_GANONS_BOSS_KEY].Enable();
-    }
+    // GBK
     mOptions[RSK_GANONS_BOSS_KEY].RemoveFlag(IMFLAG_SEPARATOR_BOTTOM);
-    mOptions[RSK_LACS_OPTIONS].Hide();
-    mOptions[RSK_LACS_STONE_COUNT].Hide();
-    mOptions[RSK_LACS_MEDALLION_COUNT].Hide();
-    mOptions[RSK_LACS_REWARD_COUNT].Hide();
-    mOptions[RSK_LACS_DUNGEON_COUNT].Hide();
-    mOptions[RSK_LACS_TOKEN_COUNT].Hide();
-    const uint8_t lacsOpts = CVarGetInteger(CVAR_RANDOMIZER_SETTING("LacsRewardOptions"), RO_LACS_STANDARD_REWARD);
+    mOptions[RSK_GBK_OPTIONS].Hide();
+    mOptions[RSK_GBK_STONE_COUNT].Hide();
+    mOptions[RSK_GBK_MEDALLION_COUNT].Hide();
+    mOptions[RSK_GBK_REWARD_COUNT].Hide();
+    mOptions[RSK_GBK_DUNGEON_COUNT].Hide();
+    mOptions[RSK_GBK_TOKEN_COUNT].Hide();
+    mOptions[RSK_GBK_TRIFORCE_PIECE_COUNT].Hide();
+    const uint8_t gbkOpts =
+        CVarGetInteger(CVAR_RANDOMIZER_SETTING("GbkRewardOptions"), RO_CHECK_TRIGGER_STANDARD_REWARD);
     switch (CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonBossKey"), RO_GANON_BOSS_KEY_VANILLA)) {
-        case RO_GANON_BOSS_KEY_LACS_STONES:
-            mOptions[RSK_LACS_OPTIONS].Unhide();
-            mOptions[RSK_LACS_STONE_COUNT].Unhide();
-            if (lacsOpts == RO_LACS_GREG_REWARD) {
-                if (mOptions[RSK_LACS_STONE_COUNT].GetOptionCount() == 4) {
-                    mOptions[RSK_LACS_STONE_COUNT].ChangeOptions(NumOpts(0, 4));
+        case RO_GANON_BOSS_KEY_STONES:
+            mOptions[RSK_GBK_OPTIONS].Unhide();
+            mOptions[RSK_GBK_STONE_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_GBK_STONE_COUNT].GetOptionCount() == 4) {
+                    mOptions[RSK_GBK_STONE_COUNT].ChangeOptions(NumOpts(0, 4));
                 }
             } else {
-                if (mOptions[RSK_LACS_STONE_COUNT].GetOptionCount() == 5) {
-                    mOptions[RSK_LACS_STONE_COUNT].ChangeOptions(NumOpts(0, 3));
+                if (mOptions[RSK_GBK_STONE_COUNT].GetOptionCount() == 5) {
+                    mOptions[RSK_GBK_STONE_COUNT].ChangeOptions(NumOpts(0, 3));
                 }
             }
             break;
-        case RO_GANON_BOSS_KEY_LACS_MEDALLIONS:
-            mOptions[RSK_LACS_OPTIONS].Unhide();
-            mOptions[RSK_LACS_MEDALLION_COUNT].Unhide();
-            if (lacsOpts == RO_LACS_GREG_REWARD) {
-                if (mOptions[RSK_LACS_MEDALLION_COUNT].GetOptionCount() == 7) {
-                    mOptions[RSK_LACS_MEDALLION_COUNT].ChangeOptions(NumOpts(0, 7));
+        case RO_GANON_BOSS_KEY_MEDALLIONS:
+            mOptions[RSK_GBK_OPTIONS].Unhide();
+            mOptions[RSK_GBK_MEDALLION_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_GBK_MEDALLION_COUNT].GetOptionCount() == 7) {
+                    mOptions[RSK_GBK_MEDALLION_COUNT].ChangeOptions(NumOpts(0, 7));
                 }
             } else {
-                if (mOptions[RSK_LACS_MEDALLION_COUNT].GetOptionCount() == 8) {
-                    mOptions[RSK_LACS_MEDALLION_COUNT].ChangeOptions(NumOpts(0, 6));
+                if (mOptions[RSK_GBK_MEDALLION_COUNT].GetOptionCount() == 8) {
+                    mOptions[RSK_GBK_MEDALLION_COUNT].ChangeOptions(NumOpts(0, 6));
                 }
             }
             break;
-        case RO_GANON_BOSS_KEY_LACS_REWARDS:
-            mOptions[RSK_LACS_OPTIONS].Unhide();
-            mOptions[RSK_LACS_REWARD_COUNT].Unhide();
-            if (lacsOpts == RO_LACS_GREG_REWARD) {
-                if (mOptions[RSK_LACS_REWARD_COUNT].GetOptionCount() == 10) {
-                    mOptions[RSK_LACS_REWARD_COUNT].ChangeOptions(NumOpts(0, 10));
+        case RO_GANON_BOSS_KEY_REWARDS:
+            mOptions[RSK_GBK_OPTIONS].Unhide();
+            mOptions[RSK_GBK_REWARD_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_GBK_REWARD_COUNT].GetOptionCount() == 10) {
+                    mOptions[RSK_GBK_REWARD_COUNT].ChangeOptions(NumOpts(0, 10));
                 }
             } else {
-                if (mOptions[RSK_LACS_REWARD_COUNT].GetOptionCount() == 11) {
-                    mOptions[RSK_LACS_REWARD_COUNT].ChangeOptions(NumOpts(0, 9));
+                if (mOptions[RSK_GBK_REWARD_COUNT].GetOptionCount() == 11) {
+                    mOptions[RSK_GBK_REWARD_COUNT].ChangeOptions(NumOpts(0, 9));
                 }
             }
             break;
-        case RO_GANON_BOSS_KEY_LACS_DUNGEONS:
-            mOptions[RSK_LACS_OPTIONS].Unhide();
-            mOptions[RSK_LACS_DUNGEON_COUNT].Unhide();
-            if (lacsOpts == RO_LACS_GREG_REWARD) {
-                if (mOptions[RSK_LACS_DUNGEON_COUNT].GetOptionCount() == 9) {
-                    mOptions[RSK_LACS_DUNGEON_COUNT].ChangeOptions(NumOpts(0, 9));
+        case RO_GANON_BOSS_KEY_DUNGEONS:
+            mOptions[RSK_GBK_OPTIONS].Unhide();
+            mOptions[RSK_GBK_DUNGEON_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_GBK_DUNGEON_COUNT].GetOptionCount() == 9) {
+                    mOptions[RSK_GBK_DUNGEON_COUNT].ChangeOptions(NumOpts(0, 9));
                 }
             } else {
-                if (mOptions[RSK_LACS_DUNGEON_COUNT].GetOptionCount() == 10) {
-                    mOptions[RSK_LACS_DUNGEON_COUNT].ChangeOptions(NumOpts(0, 8));
+                if (mOptions[RSK_GBK_DUNGEON_COUNT].GetOptionCount() == 10) {
+                    mOptions[RSK_GBK_DUNGEON_COUNT].ChangeOptions(NumOpts(0, 8));
                 }
             }
             break;
-        case RO_GANON_BOSS_KEY_LACS_TOKENS:
-            mOptions[RSK_LACS_TOKEN_COUNT].Unhide();
+        case RO_GANON_BOSS_KEY_TOKENS:
+            mOptions[RSK_GBK_TOKEN_COUNT].Unhide();
+            break;
+        case RO_GANON_BOSS_KEY_TRIFORCE_PIECES:
+            mOptions[RSK_GBK_TRIFORCE_PIECE_COUNT].Unhide();
             break;
         default:
             mOptions[RSK_GANONS_BOSS_KEY].AddFlag(IMFLAG_SEPARATOR_BOTTOM);
+            break;
+    }
+    // Ganon's Soul
+    mOptions[RSK_GANONS_SOUL].RemoveFlag(IMFLAG_SEPARATOR_BOTTOM);
+    mOptions[RSK_GANONS_SOUL_OPTIONS].Hide();
+    mOptions[RSK_GANONS_SOUL_STONE_COUNT].Hide();
+    mOptions[RSK_GANONS_SOUL_MEDALLION_COUNT].Hide();
+    mOptions[RSK_GANONS_SOUL_REWARD_COUNT].Hide();
+    mOptions[RSK_GANONS_SOUL_DUNGEON_COUNT].Hide();
+    mOptions[RSK_GANONS_SOUL_TOKEN_COUNT].Hide();
+    mOptions[RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT].Hide();
+    const uint8_t ganonsSoulOpts =
+        CVarGetInteger(CVAR_RANDOMIZER_SETTING("GanonsSoulRewardOptions"), RO_CHECK_TRIGGER_STANDARD_REWARD);
+    switch (CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonsSoul"), RO_GANONS_SOUL_STARTWITH)) {
+        case RO_GANONS_SOUL_STONES:
+            mOptions[RSK_GANONS_SOUL_OPTIONS].Unhide();
+            mOptions[RSK_GANONS_SOUL_STONE_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_GANONS_SOUL_STONE_COUNT].GetOptionCount() == 4) {
+                    mOptions[RSK_GANONS_SOUL_STONE_COUNT].ChangeOptions(NumOpts(0, 4));
+                }
+            } else {
+                if (mOptions[RSK_GANONS_SOUL_STONE_COUNT].GetOptionCount() == 5) {
+                    mOptions[RSK_GANONS_SOUL_STONE_COUNT].ChangeOptions(NumOpts(0, 3));
+                }
+            }
+            break;
+        case RO_GANONS_SOUL_MEDALLIONS:
+            mOptions[RSK_GANONS_SOUL_OPTIONS].Unhide();
+            mOptions[RSK_GANONS_SOUL_MEDALLION_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_GANONS_SOUL_MEDALLION_COUNT].GetOptionCount() == 7) {
+                    mOptions[RSK_GANONS_SOUL_MEDALLION_COUNT].ChangeOptions(NumOpts(0, 7));
+                }
+            } else {
+                if (mOptions[RSK_GANONS_SOUL_MEDALLION_COUNT].GetOptionCount() == 8) {
+                    mOptions[RSK_GANONS_SOUL_MEDALLION_COUNT].ChangeOptions(NumOpts(0, 6));
+                }
+            }
+            break;
+        case RO_GANONS_SOUL_REWARDS:
+            mOptions[RSK_GANONS_SOUL_OPTIONS].Unhide();
+            mOptions[RSK_GANONS_SOUL_REWARD_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_GANONS_SOUL_REWARD_COUNT].GetOptionCount() == 10) {
+                    mOptions[RSK_GANONS_SOUL_REWARD_COUNT].ChangeOptions(NumOpts(0, 10));
+                }
+            } else {
+                if (mOptions[RSK_GANONS_SOUL_REWARD_COUNT].GetOptionCount() == 11) {
+                    mOptions[RSK_GANONS_SOUL_REWARD_COUNT].ChangeOptions(NumOpts(0, 9));
+                }
+            }
+            break;
+        case RO_GANONS_SOUL_DUNGEONS:
+            mOptions[RSK_GANONS_SOUL_OPTIONS].Unhide();
+            mOptions[RSK_GANONS_SOUL_DUNGEON_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_GANONS_SOUL_DUNGEON_COUNT].GetOptionCount() == 9) {
+                    mOptions[RSK_GANONS_SOUL_DUNGEON_COUNT].ChangeOptions(NumOpts(0, 9));
+                }
+            } else {
+                if (mOptions[RSK_GANONS_SOUL_DUNGEON_COUNT].GetOptionCount() == 10) {
+                    mOptions[RSK_GANONS_SOUL_DUNGEON_COUNT].ChangeOptions(NumOpts(0, 8));
+                }
+            }
+            break;
+        case RO_GANONS_SOUL_TOKENS:
+            mOptions[RSK_GANONS_SOUL_TOKEN_COUNT].Unhide();
+            break;
+        case RO_GANONS_SOUL_TRIFORCE_PIECES:
+            mOptions[RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT].Unhide();
+            break;
+        default:
+            mOptions[RSK_GANONS_SOUL].AddFlag(IMFLAG_SEPARATOR_BOTTOM);
+            break;
+    }
+    // Win Condition
+    mOptions[RSK_WINCON].RemoveFlag(IMFLAG_SEPARATOR_BOTTOM);
+    mOptions[RSK_WINCON_OPTIONS].Hide();
+    mOptions[RSK_WINCON_STONE_COUNT].Hide();
+    mOptions[RSK_WINCON_MEDALLION_COUNT].Hide();
+    mOptions[RSK_WINCON_REWARD_COUNT].Hide();
+    mOptions[RSK_WINCON_DUNGEON_COUNT].Hide();
+    mOptions[RSK_WINCON_TOKEN_COUNT].Hide();
+    mOptions[RSK_WINCON_TRIFORCE_PIECE_COUNT].Hide();
+    const uint8_t winconOpts =
+        CVarGetInteger(CVAR_RANDOMIZER_SETTING("GanonsSoulRewardOptions"), RO_CHECK_TRIGGER_STANDARD_REWARD);
+    switch (CVarGetInteger(CVAR_RANDOMIZER_SETTING("ShuffleGanonsSoul"), RO_WINCON_DEFEAT_GANON)) {
+        case RO_WINCON_STONES:
+            mOptions[RSK_WINCON_OPTIONS].Unhide();
+            mOptions[RSK_WINCON_STONE_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_WINCON_STONE_COUNT].GetOptionCount() == 4) {
+                    mOptions[RSK_WINCON_STONE_COUNT].ChangeOptions(NumOpts(0, 4));
+                }
+            } else {
+                if (mOptions[RSK_WINCON_STONE_COUNT].GetOptionCount() == 5) {
+                    mOptions[RSK_WINCON_STONE_COUNT].ChangeOptions(NumOpts(0, 3));
+                }
+            }
+            break;
+        case RO_WINCON_MEDALLIONS:
+            mOptions[RSK_WINCON_OPTIONS].Unhide();
+            mOptions[RSK_WINCON_MEDALLION_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_WINCON_MEDALLION_COUNT].GetOptionCount() == 7) {
+                    mOptions[RSK_WINCON_MEDALLION_COUNT].ChangeOptions(NumOpts(0, 7));
+                }
+            } else {
+                if (mOptions[RSK_WINCON_MEDALLION_COUNT].GetOptionCount() == 8) {
+                    mOptions[RSK_WINCON_MEDALLION_COUNT].ChangeOptions(NumOpts(0, 6));
+                }
+            }
+            break;
+        case RO_WINCON_REWARDS:
+            mOptions[RSK_WINCON_OPTIONS].Unhide();
+            mOptions[RSK_WINCON_REWARD_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_WINCON_REWARD_COUNT].GetOptionCount() == 10) {
+                    mOptions[RSK_WINCON_REWARD_COUNT].ChangeOptions(NumOpts(0, 10));
+                }
+            } else {
+                if (mOptions[RSK_WINCON_REWARD_COUNT].GetOptionCount() == 11) {
+                    mOptions[RSK_WINCON_REWARD_COUNT].ChangeOptions(NumOpts(0, 9));
+                }
+            }
+            break;
+        case RO_WINCON_DUNGEONS:
+            mOptions[RSK_WINCON_OPTIONS].Unhide();
+            mOptions[RSK_WINCON_DUNGEON_COUNT].Unhide();
+            if (gbkOpts == RO_CHECK_TRIGGER_GREG_REWARD) {
+                if (mOptions[RSK_WINCON_DUNGEON_COUNT].GetOptionCount() == 9) {
+                    mOptions[RSK_WINCON_DUNGEON_COUNT].ChangeOptions(NumOpts(0, 9));
+                }
+            } else {
+                if (mOptions[RSK_WINCON_DUNGEON_COUNT].GetOptionCount() == 10) {
+                    mOptions[RSK_WINCON_DUNGEON_COUNT].ChangeOptions(NumOpts(0, 8));
+                }
+            }
+            break;
+        case RO_WINCON_TOKENS:
+            mOptions[RSK_WINCON_TOKEN_COUNT].Unhide();
+            break;
+        case RO_WINCON_TRIFORCE_PIECES:
+            mOptions[RSK_WINCON_TRIFORCE_PIECE_COUNT].Unhide();
+            break;
+        default:
+            mOptions[RSK_WINCON].AddFlag(IMFLAG_SEPARATOR_BOTTOM);
             break;
     }
     // Skip Child Stealth - Disabled when Skip Child Zelda is active
@@ -2580,11 +2785,6 @@ void Context::FinalizeSettings(const std::set<RandomizerCheck>& excludedLocation
     // With certain access settings, the seed is only beatable if Starting Age is set to Child.
     if (mOptions[RSK_DOOR_OF_TIME].Is(RO_DOOROFTIME_CLOSED) && !mOptions[RSK_SHUFFLE_OCARINA]) {
         mOptions[RSK_STARTING_AGE].Set(RO_AGE_CHILD);
-    }
-
-    // Force 100 GS Shuffle if that's where Ganon's Boss Key is
-    if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_KAK_TOKENS)) {
-        mOptions[RSK_SHUFFLE_100_GS_REWARD].Set(1);
     }
 
     // If we only have MQ, set all dungeons to MQ
@@ -2909,18 +3109,36 @@ void Context::FinalizeSettings(const std::set<RandomizerCheck>& excludedLocation
 
     // TODO: Random Starting Time
 
-    if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_LACS_STONES)) {
-        mLACSCondition = RO_LACS_STONES;
-    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_LACS_MEDALLIONS)) {
-        mLACSCondition = RO_LACS_MEDALLIONS;
-    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_LACS_REWARDS)) {
-        mLACSCondition = RO_LACS_REWARDS;
-    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_LACS_DUNGEONS)) {
-        mLACSCondition = RO_LACS_DUNGEONS;
-    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_LACS_TOKENS)) {
-        mLACSCondition = RO_LACS_TOKENS;
+    if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_STONES)) {
+        mGBKCondition = RO_CHECK_TRIGGER_STONES;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_MEDALLIONS)) {
+        mGBKCondition = RO_CHECK_TRIGGER_MEDALLIONS;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_REWARDS)) {
+        mGBKCondition = RO_CHECK_TRIGGER_REWARDS;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_DUNGEONS)) {
+        mGBKCondition = RO_CHECK_TRIGGER_DUNGEONS;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_TOKENS)) {
+        mGBKCondition = RO_CHECK_TRIGGER_TOKENS;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_TRIFORCE_PIECES)) {
+        mGBKCondition = RO_CHECK_TRIGGER_TRIFORCE_PIECES;
     } else {
-        mLACSCondition = RO_LACS_VANILLA;
+        mGBKCondition = RO_CHECK_TRIGGER_NONE;
+    }
+
+    if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_STONES)) {
+        mGanonsSoulCondition = RO_CHECK_TRIGGER_STONES;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_MEDALLIONS)) {
+        mGanonsSoulCondition = RO_CHECK_TRIGGER_MEDALLIONS;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_REWARDS)) {
+        mGanonsSoulCondition = RO_CHECK_TRIGGER_REWARDS;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_DUNGEONS)) {
+        mGanonsSoulCondition = RO_CHECK_TRIGGER_DUNGEONS;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_TOKENS)) {
+        mGanonsSoulCondition = RO_CHECK_TRIGGER_TOKENS;
+    } else if (mOptions[RSK_GANONS_BOSS_KEY].Is(RO_GANON_BOSS_KEY_TRIFORCE_PIECES)) {
+        mGanonsSoulCondition = RO_CHECK_TRIGGER_TRIFORCE_PIECES;
+    } else {
+        mGanonsSoulCondition = RO_CHECK_TRIGGER_NONE;
     }
 
     if (!mOptions[RSK_SHUFFLE_WARP_SONGS]) {

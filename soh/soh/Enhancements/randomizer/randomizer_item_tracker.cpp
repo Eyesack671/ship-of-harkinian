@@ -692,7 +692,7 @@ void DrawItemCount(ItemTrackerItem item, bool hideMax) {
         std::string requiredString = "";
         std::string maxString = "";
         uint8_t piecesRequired =
-            (OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_TRIFORCE_HUNT_PIECES_REQUIRED) + 1);
+            OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_WINCON_TRIFORCE_PIECE_COUNT);
         uint8_t piecesTotal =
             (OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_TRIFORCE_HUNT_PIECES_TOTAL) + 1);
         ImU32 currentColor = gSaveContext.ship.quest.data.randomizer.triforcePiecesCollected >= piecesRequired
@@ -851,10 +851,10 @@ void DrawItem(ItemTrackerItem item) {
             break;
         case RG_GANON_SOUL:
             actualItemId = item.id;
-            hasItem = OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_SHUFFLE_BOSS_SOULS) ==
-                              RO_BOSS_SOULS_ON_PLUS_GANON
-                          ? Flags_GetRandomizerInf(RAND_INF_GANON_SOUL)
-                          : true;
+            hasItem =
+                OTRGlobals::Instance->gRandomizer->GetRandoSettingValue(RSK_GANONS_SOUL) != RO_GANONS_SOUL_STARTWITH
+                    ? Flags_GetRandomizerInf(RAND_INF_GANON_SOUL)
+                    : true;
             itemName = "Ganon's Soul";
             break;
 
