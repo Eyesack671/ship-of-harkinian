@@ -158,7 +158,6 @@ void Settings::CreateOptions() {
     // TODO: AmmoDrops and/or HeartDropRefill, combine with/separate Ammo Drops from Bombchu Drops?
     OPT_BOOL(RSK_TRIFORCE_HUNT, "Triforce Hunt", CVAR_RANDOMIZER_SETTING("TriforceHunt"), mOptionDescriptions[RSK_TRIFORCE_HUNT], IMFLAG_NONE);
     OPT_U8(RSK_TRIFORCE_HUNT_PIECES_TOTAL, "Triforce Hunt Total Pieces", {NumOpts(1, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("TriforceHuntTotalPieces"), mOptionDescriptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL], WidgetType::Slider, 29, false, IMFLAG_NONE);
-    OPT_U8(RSK_TRIFORCE_HUNT_PIECES_REQUIRED, "Triforce Hunt Required Pieces", {NumOpts(1, 100)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("TriforceHuntRequiredPieces"), mOptionDescriptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED], WidgetType::Slider, 19);
     OPT_U8(RSK_MQ_DUNGEON_RANDOM, "MQ Dungeon Setting", {"None", "Set Number", "Random", "Selection Only"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("MQDungeons"), mOptionDescriptions[RSK_MQ_DUNGEON_RANDOM], WidgetType::Combobox, RO_MQ_DUNGEONS_NONE, true, IMFLAG_NONE);
     OPT_U8(RSK_MQ_DUNGEON_COUNT, "MQ Dungeon Count", {NumOpts(0, 12)}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("MQDungeonCount"), "", WidgetType::Slider, 12, true, IMFLAG_NONE);
     OPT_BOOL(RSK_MQ_DUNGEON_SET, "Set Dungeon Quests", {"Off", "On"}, OptionCategory::Setting, CVAR_RANDOMIZER_SETTING("MQDungeonsSelection"), mOptionDescriptions[RSK_MQ_DUNGEON_SET], WidgetType::Checkbox, false, false, IMFLAG_NONE);
@@ -1220,35 +1219,37 @@ void Settings::CreateOptions() {
                                                                  },
                                                                  WidgetContainerType::COLUMN);
     mOptionGroups[RSG_WORLD_IMGUI] = OptionGroup::SubGroup("World Settings",
-                                                           { &mOptions[RSK_STARTING_AGE],
-                                                             &mOptions[RSK_GERUDO_FORTRESS],
-                                                             &mOptions[RSK_RAINBOW_BRIDGE],
-                                                             &mOptions[RSK_BRIDGE_OPTIONS],
-                                                             &mOptions[RSK_RAINBOW_BRIDGE_STONE_COUNT],
-                                                             &mOptions[RSK_RAINBOW_BRIDGE_MEDALLION_COUNT],
-                                                             &mOptions[RSK_RAINBOW_BRIDGE_REWARD_COUNT],
-                                                             &mOptions[RSK_RAINBOW_BRIDGE_DUNGEON_COUNT],
-                                                             &mOptions[RSK_RAINBOW_BRIDGE_TOKEN_COUNT],
-                                                             &mOptions[RSK_GANONS_TRIALS],
-                                                             &mOptions[RSK_TRIAL_COUNT],
-                                                             &mOptions[RSK_MQ_DUNGEON_RANDOM],
-                                                             &mOptions[RSK_MQ_DUNGEON_COUNT],
-                                                             &mOptions[RSK_MQ_DUNGEON_SET],
-                                                             &mOptions[RSK_MQ_DEKU_TREE],
-                                                             &mOptions[RSK_MQ_DODONGOS_CAVERN],
-                                                             &mOptions[RSK_MQ_JABU_JABU],
-                                                             &mOptions[RSK_MQ_FOREST_TEMPLE],
-                                                             &mOptions[RSK_MQ_FIRE_TEMPLE],
-                                                             &mOptions[RSK_MQ_WATER_TEMPLE],
-                                                             &mOptions[RSK_MQ_SPIRIT_TEMPLE],
-                                                             &mOptions[RSK_MQ_SHADOW_TEMPLE],
-                                                             &mOptions[RSK_MQ_BOTTOM_OF_THE_WELL],
-                                                             &mOptions[RSK_MQ_ICE_CAVERN],
-                                                             &mOptions[RSK_MQ_GTG],
-                                                             &mOptions[RSK_MQ_GANONS_CASTLE],
-                                                             &mOptions[RSK_TRIFORCE_HUNT],
-                                                             &mOptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL],
-                                                             &mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED] },
+                                                           {
+                                                               &mOptions[RSK_STARTING_AGE],
+                                                               &mOptions[RSK_GERUDO_FORTRESS],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE],
+                                                               &mOptions[RSK_BRIDGE_OPTIONS],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_STONE_COUNT],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_MEDALLION_COUNT],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_REWARD_COUNT],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_DUNGEON_COUNT],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_TOKEN_COUNT],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT],
+                                                               &mOptions[RSK_GANONS_TRIALS],
+                                                               &mOptions[RSK_TRIAL_COUNT],
+                                                               &mOptions[RSK_MQ_DUNGEON_RANDOM],
+                                                               &mOptions[RSK_MQ_DUNGEON_COUNT],
+                                                               &mOptions[RSK_MQ_DUNGEON_SET],
+                                                               &mOptions[RSK_MQ_DEKU_TREE],
+                                                               &mOptions[RSK_MQ_DODONGOS_CAVERN],
+                                                               &mOptions[RSK_MQ_JABU_JABU],
+                                                               &mOptions[RSK_MQ_FOREST_TEMPLE],
+                                                               &mOptions[RSK_MQ_FIRE_TEMPLE],
+                                                               &mOptions[RSK_MQ_WATER_TEMPLE],
+                                                               &mOptions[RSK_MQ_SPIRIT_TEMPLE],
+                                                               &mOptions[RSK_MQ_SHADOW_TEMPLE],
+                                                               &mOptions[RSK_MQ_BOTTOM_OF_THE_WELL],
+                                                               &mOptions[RSK_MQ_ICE_CAVERN],
+                                                               &mOptions[RSK_MQ_GTG],
+                                                               &mOptions[RSK_MQ_GANONS_CASTLE],
+                                                               &mOptions[RSK_TRIFORCE_HUNT],
+                                                               &mOptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL],
+                                                           },
                                                            WidgetContainerType::COLUMN);
     mOptionGroups[RSG_SHUFFLE_ENTRANCES_IMGUI] = OptionGroup::SubGroup(
         "Shuffle Entrances",
@@ -1519,6 +1520,7 @@ void Settings::CreateOptions() {
                                                                &mOptions[RSK_RAINBOW_BRIDGE_REWARD_COUNT],
                                                                &mOptions[RSK_RAINBOW_BRIDGE_DUNGEON_COUNT],
                                                                &mOptions[RSK_RAINBOW_BRIDGE_TOKEN_COUNT],
+                                                               &mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT],
                                                                &mOptions[RSK_BRIDGE_OPTIONS],
                                                                &mOptions[RSK_GANONS_TRIALS],
                                                                &mOptions[RSK_TRIAL_COUNT],
@@ -1547,7 +1549,6 @@ void Settings::CreateOptions() {
                                                                  &mOptions[RSK_ENABLE_BOMBCHU_DROPS],
                                                                  &mOptions[RSK_TRIFORCE_HUNT],
                                                                  &mOptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL],
-                                                                 &mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED],
                                                                  &mOptions[RSK_MQ_DUNGEON_RANDOM],
                                                                  &mOptions[RSK_MQ_DUNGEON_COUNT],
                                                                  &mOptions[RSK_MQ_DUNGEON_SET],
@@ -2021,21 +2022,31 @@ void Settings::UpdateOptionProperties() {
     }
     mOptions[RSK_TRIFORCE_HUNT].Enable();
     mOptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL].Enable();
-    mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED].Enable();
     // Remove the pieces required/total sliders and add a separator after Tirforce Hunt if Triforce Hunt is off
     if (CVarGetInteger(CVAR_RANDOMIZER_SETTING("TriforceHunt"), RO_GENERIC_OFF) == RO_GENERIC_OFF) {
-        mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED].Hide();
         mOptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL].Hide();
+        mOptions[RSK_WINCON_TRIFORCE_PIECE_COUNT].Hide();
+        mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT].Hide();
+        mOptions[RSK_GBK_TRIFORCE_PIECE_COUNT].Hide();
+        mOptions[RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT].Hide();
         mOptions[RSK_TRIFORCE_HUNT].AddFlag(IMFLAG_SEPARATOR_BOTTOM);
     } else {
-        mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED].Unhide();
         mOptions[RSK_TRIFORCE_HUNT_PIECES_TOTAL].Unhide();
         mOptions[RSK_TRIFORCE_HUNT].RemoveFlag(IMFLAG_SEPARATOR_BOTTOM);
     }
     // Update triforce pieces required to be capped at the current value for pieces total.
-    const uint8_t triforceTotal = CVarGetInteger(CVAR_RANDOMIZER_SETTING("TriforceHuntTotalPieces"), 30);
-    if (mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED].GetOptionCount() != triforceTotal + 1) {
-        mOptions[RSK_TRIFORCE_HUNT_PIECES_REQUIRED].ChangeOptions(NumOpts(1, triforceTotal + 1));
+    const uint8_t triforceTotal = CVarGetInteger(CVAR_RANDOMIZER_SETTING("TriforceHuntTotalPieces"), 29) + 1;
+    if (mOptions[RSK_WINCON_TRIFORCE_PIECE_COUNT].GetOptionCount() != triforceTotal) {
+        mOptions[RSK_WINCON_TRIFORCE_PIECE_COUNT].ChangeOptions(NumOpts(0, triforceTotal));
+    }
+    if (mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT].GetOptionCount() != triforceTotal) {
+        mOptions[RSK_RAINBOW_BRIDGE_TRIFORCE_PIECE_COUNT].ChangeOptions(NumOpts(0, triforceTotal));
+    }
+    if (mOptions[RSK_GBK_TRIFORCE_PIECE_COUNT].GetOptionCount() != triforceTotal) {
+        mOptions[RSK_GBK_TRIFORCE_PIECE_COUNT].ChangeOptions(NumOpts(0, triforceTotal));
+    }
+    if (mOptions[RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT].GetOptionCount() != triforceTotal) {
+        mOptions[RSK_GANONS_SOUL_TRIFORCE_PIECE_COUNT].ChangeOptions(NumOpts(0, triforceTotal));
     }
     mOptionGroups[RSG_ITEMS_IMGUI_TABLE].Enable();
     mOptionGroups[RSG_GAMEPLAY_IMGUI_TABLE].Enable();
