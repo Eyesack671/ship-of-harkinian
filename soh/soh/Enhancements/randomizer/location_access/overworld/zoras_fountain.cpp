@@ -11,7 +11,7 @@ void RegionTable_Init_ZorasFountain() {
     }, {
         //Locations
         LOCATION(RC_ZF_GS_TREE,                      logic->IsChild && logic->CanBonkTrees() && (logic->HasItem(RG_POWER_BRACELET) || logic->CanKillEnemy(RE_GOLD_SKULLTULA))),
-        LOCATION(RC_ZF_GS_ABOVE_THE_LOG,             logic->IsChild && logic->HookshotOrBoomerang() && logic->CanGetNightTimeGS()),
+        LOCATION(RC_ZF_GS_ABOVE_THE_LOG,             logic->IsChild && logic->CanGetEnemyDrop(RE_GOLD_SKULLTULA, ED_BOOMERANG, true) && logic->CanGetNightTimeGS()),
         LOCATION(RC_ZF_FAIRY_GOSSIP_STONE_FAIRY,     logic->CallGossipFairyExceptSuns()),
         LOCATION(RC_ZF_FAIRY_GOSSIP_STONE_FAIRY_BIG, logic->CanUse(RG_SONG_OF_STORMS)),
         LOCATION(RC_ZF_JABU_GOSSIP_STONE_FAIRY,      logic->CallGossipFairyExceptSuns()),
@@ -36,9 +36,11 @@ void RegionTable_Init_ZorasFountain() {
         ENTRANCE(RR_ZF_LAKEBED,                logic->CanUse(RG_IRON_BOOTS)),
         //child can break the brown rock without lifting the silver rock and it stays gone for adult, but it's not intuitive and there's no reasonable case where it matters.
         ENTRANCE(RR_ZF_HIDDEN_CAVE,            logic->CanUse(RG_SILVER_GAUNTLETS) && logic->BlastOrSmash()),
-        ENTRANCE(RR_ZF_ROCK,                   logic->IsAdult && logic->ReachScarecrow()),
+        ENTRANCE(RR_ZF_ROCK,                   logic->IsAdult && logic->ReachScarecrow(true, true)),
         ENTRANCE(RR_JABU_JABUS_BELLY_ENTRYWAY, logic->IsChild && (ctx->GetOption(RSK_JABU_OPEN).Is(RO_JABU_OPEN) || logic->CanUse(RG_BOTTLE_WITH_FISH))),
         ENTRANCE(RR_ZF_GREAT_FAIRY_FOUNTAIN,   logic->HasExplosives() || (ctx->GetTrickOption(RT_ZF_GREAT_FAIRY_WITHOUT_EXPLOSIVES) && logic->CanUse(RG_MEGATON_HAMMER) && logic->CanUse(RG_SILVER_GAUNTLETS))),
+        ENTRANCE(RR_ZF_HIDDEN_LEDGE,           logic->CanHover(true, true)),
+        ENTRANCE(RR_ZF_LEDGE,                  logic->CanHover(true, true)),
     });
 
     areaTable[RR_ZF_ICEBERGS] = Region("ZF Icebergs", SCENE_ZORAS_FOUNTAIN, {}, {
@@ -110,7 +112,7 @@ void RegionTable_Init_ZorasFountain() {
 
     areaTable[RR_ZF_ROCK] = Region("ZF Rock", SCENE_ZORAS_FOUNTAIN, {}, {
         //Locations
-        //Has a wonder item
+        //Has a wonder item except in ntsc 1.0
     }, {
         //Exits
         ENTRANCE(RR_ZORAS_FOUNTAIN, true),
