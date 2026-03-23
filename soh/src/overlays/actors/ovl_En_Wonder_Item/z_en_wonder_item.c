@@ -6,6 +6,7 @@
 
 #include "z_en_wonder_item.h"
 #include "vt.h"
+#include "soh/Enhancements/game-interactor/GameInteractor_Hooks.h"
 
 #define FLAGS 0
 
@@ -75,24 +76,26 @@ void EnWonderItem_DropCollectible(EnWonderItem* this, PlayState* play, s32 autoC
     s32 i;
     s32 randomDrop;
 
-    Sfx_PlaySfxCentered(NA_SE_SY_GET_ITEM);
+    if (GameInteractor_Should(VB_WONDER_DROP_ITEM, true, this)) {
+        Sfx_PlaySfxCentered(NA_SE_SY_GET_ITEM);
 
-    if (this->dropCount == 0) {
-        this->dropCount++;
-    }
-    for (i = this->dropCount; i > 0; i--) {
-        if (this->itemDrop < WONDERITEM_DROP_RANDOM) {
-            if ((this->itemDrop == WONDERITEM_DROP_FLEXIBLE) || !autoCollect) {
-                Item_DropCollectible(play, &this->actor.world.pos, dropTable[this->itemDrop]);
+        if (this->dropCount == 0) {
+            this->dropCount++;
+        }
+        for (i = this->dropCount; i > 0; i--) {
+            if (this->itemDrop < WONDERITEM_DROP_RANDOM) {
+                if ((this->itemDrop == WONDERITEM_DROP_FLEXIBLE) || !autoCollect) {
+                    Item_DropCollectible(play, &this->actor.world.pos, dropTable[this->itemDrop]);
+                } else {
+                    Item_DropCollectible(play, &this->actor.world.pos, dropTable[this->itemDrop] | 0x8000);
+                }
             } else {
-                Item_DropCollectible(play, &this->actor.world.pos, dropTable[this->itemDrop] | 0x8000);
-            }
-        } else {
-            randomDrop = this->itemDrop - WONDERITEM_DROP_RANDOM;
-            if (!autoCollect) {
-                Item_DropCollectibleRandom(play, NULL, &this->actor.world.pos, randomDrop);
-            } else {
-                Item_DropCollectibleRandom(play, NULL, &this->actor.world.pos, randomDrop | 0x8000);
+                randomDrop = this->itemDrop - WONDERITEM_DROP_RANDOM;
+                if (!autoCollect) {
+                    Item_DropCollectibleRandom(play, NULL, &this->actor.world.pos, randomDrop);
+                } else {
+                    Item_DropCollectibleRandom(play, NULL, &this->actor.world.pos, randomDrop | 0x8000);
+                }
             }
         }
     }
@@ -125,7 +128,8 @@ void EnWonderItem_Init(Actor* thisx, PlayState* play) {
         this->switchFlag = -1;
     }
     this->actor.targetMode = 1;
-    if ((this->switchFlag >= 0) && Flags_GetSwitch(play, this->switchFlag)) {
+    if (GameInteractor_Should(VB_WONDER_SPAWN, (this->switchFlag >= 0) && Flags_GetSwitch(play, this->switchFlag),
+                              this)) {
         osSyncPrintf(VT_FGCOL(GREEN) "☆☆☆☆☆ Ｙｏｕ ａｒｅ Ｓｈｏｃｋ！  ☆☆☆☆☆ %d\n" VT_RST, this->switchFlag);
         Actor_Kill(&this->actor);
         return;
@@ -312,7 +316,7 @@ void EnWonderItem_BombSoldier(EnWonderItem* this, PlayState* play) {
             // "Careless soldier spawned"
             osSyncPrintf(VT_FGCOL(YELLOW) "☆☆☆☆☆ うっかり兵セット完了 ☆☆☆☆☆ \n" VT_RST);
         }
-        if (this->switchFlag >= 0) {
+        if (GameInteractor_Should(VB_WONDER_DROP_ITEM, this->switchFlag >= 0, this)) {
             Flags_SetSwitch(play, this->switchFlag);
         }
         Actor_Kill(&this->actor);
