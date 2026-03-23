@@ -399,6 +399,8 @@ void RandomizerOnPlayerUpdateForRCQueueHandler() {
                    getItemEntry.getItemCategory == ITEM_CATEGORY_LESSER ||
                    // Treat small keys as junk if Skeleton Key is obtained.
                    (getItemEntry.getItemCategory == ITEM_CATEGORY_SMALL_KEY &&
+                    !(getItemEntry.getItemId >= RG_SHADOW_SILVER_BLADES &&
+                      getItemEntry.getItemId <= RG_SHADOW_SILVER_BLADES) &&
                     Flags_GetRandomizerInf(RAND_INF_HAS_SKELETON_KEY))))))) {
             Item_DropCollectible(gPlayState, &spawnPos, static_cast<int16_t>(ITEM00_SOH_GIVE_ITEM_ENTRY | 0x8000));
         }
